@@ -912,7 +912,7 @@
     function renderChannels() {
       document.getElementById('channelList').innerHTML = FIXED_CHANNELS.map(ch => {
         const isActive = ch.id === activeChannelId;
-        const count = messages.filter(m => m.channelId === ch.id).length;
+        const count = messages.filter(m => m.channelId === ch.id && (!filterDateValue || m.dateKey === filterDateValue)).length;
         return `
           <button type="button" class="channel-btn ${isActive ? 'active' : ''}" onclick="selectChannel('${ch.id}')">
             <span class="channel-name"><span style="opacity:.7">#</span>${escapeHtml(ch.label)}</span>
@@ -1196,15 +1196,17 @@
 
     function onFilterDateChange() {
       filterDateValue = document.getElementById('filterDate').value;
-      document.getElementById('clearDateFilterBtn').classList.toggle('hidden', !filterDateValue);
-      renderMessages();
+  document.getElementById('clearDateFilterBtn').classList.toggle('hidden', !filterDateValue);
+  renderChannels();
+  renderMessages();
     }
 
     function clearDateFilter() {
       filterDateValue = '';
-      document.getElementById('filterDate').value = '';
-      document.getElementById('clearDateFilterBtn').classList.add('hidden');
-      renderMessages();
+  document.getElementById('filterDate').value = '';
+  document.getElementById('clearDateFilterBtn').classList.add('hidden');
+  renderChannels();
+  renderMessages();
     }
 
     function openReportModal() {
