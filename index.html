@@ -900,7 +900,26 @@
         generateOfflineReport();
       }
     }
+function getNextDateKey(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + 1);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+}
 
+function isLogInShiftRange(msg, dateKey, shiftLabel) {
+  if (shiftLabel.includes('18-06')) {
+    const nextKey = getNextDateKey(dateKey);
+    const created = new Date(msg.createdAt);
+    const hour = created.getHours();
+    const sameEvening = msg.dateKey === dateKey && hour >= 18;
+    const nextMorning = msg.dateKey === nextKey && hour < 6;
+    const fallbackSameDay = msg.dateKey === dateKey && !msg.createdAt;
+    return sameEvening || nextMorning || fallbackSameDay;
+  }
+  return msg.dateKey === dateKey;
+}
+
+function buildRawReportText(dateKey, shiftLabel) {
     function buildRawReportText(dateKey, shiftLabel) {
       const reporterName = settings.userName || 'Thiện';
       const dayLogs = messages
