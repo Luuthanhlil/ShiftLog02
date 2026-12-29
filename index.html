@@ -2,20 +2,19 @@
 <html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ShiftLog — Nhật ký ca Offline</title>
 
-  <!-- PWA Manifest & Icon khớp đúng file 192.jpg / 512.jpg trên GitHub Pages -->
+  <!-- PWA Manifest & Icon khớp đúng 192.jpg / 512.jpg trên GitHub Pages -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#2b2d31">
   <link rel="icon" type="image/jpeg" sizes="192x192" href="./192.jpg">
   <link rel="icon" type="image/jpeg" sizes="512x512" href="./512.jpg">
   <link rel="apple-touch-icon" sizes="192x192" href="./192.jpg">
 
-  <!-- Tải Tailwind CSS và Font Inter -->
+  <!-- Tailwind CSS (dự phòng bằng CSS thuần bên dưới nếu mất mạng/CDN chậm) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Cấu hình màu giống Discord Dark Theme -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -42,19 +41,157 @@
       }
     }
   </script>
+
   <style>
-    /* Tùy chỉnh thanh cuộn và hiệu ứng mobile */
-    body {
-      background-color: #1e1f22;
-      color: #dbdee1;
+    :root {
+      --bg: #313338;
+      --sidebar: #2b2d31;
+      --darker: #1e1f22;
+      --input: #383a40;
+      --hover: #3f4147;
+      --text: #dbdee1;
+      --muted: #949ba4;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --green: #23a55a;
+      --red: #da373c;
+      --yellow: #f0b232;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--darker);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overscroll-behavior-y: none;
       -webkit-tap-highlight-color: transparent;
     }
+
+    .app-shell {
+      display: flex;
+      height: 100dvh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--darker);
+    }
+
+    /* Overlay & Sidebar mobile (hoạt động độc lập với Tailwind) */
+    #sidebarOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 30;
+    }
+    #sidebarOverlay.overlay-open { display: block; }
+
+    #sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 270px;
+      max-width: 82vw;
+      background: var(--sidebar);
+      border-right: 1px solid var(--darker);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease-out;
+    }
+    #sidebar.sidebar-open { transform: translateX(0); }
+
+    @media (min-width: 768px) {
+      #sidebarOverlay, #sidebarOverlay.overlay-open { display: none !important; }
+      #sidebar, #sidebar.sidebar-open {
+        position: static;
+        transform: none;
+        flex-shrink: 0;
+      }
+      .mobile-only { display: none !important; }
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .top-bar {
+      height: 56px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--darker);
+      background: var(--bg);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    #messagesContainer {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 12px;
+      -webkit-overflow-scrolling: touch;
+      user-select: text;
+    }
+
+    .bottom-bar {
+      padding: 8px 10px calc(12px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .icon-btn:active { background: var(--hover); color: #fff; }
+
+    /* Modal hiển thị chuẩn bằng class .is-open */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      padding: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    #confirmModal { z-index: 70; }
+    #toast { z-index: 80; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .custom-scroll::-webkit-scrollbar { width: 5px; }
-    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #1e1f22; border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--darker); border-radius: 4px; }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -62,159 +199,35 @@
     .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
-<body class="h-[100dvh] w-full flex overflow-hidden font-sans bg-discord-darker text-discord-text select-none">
+<body>
+  <div class="app-shell">
+    <!-- Lớp phủ nền tối khi mở drawer kênh trên mobile -->
+    <div id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 
-  <!-- Lớp phủ nền tối khi mở drawer kênh trên mobile -->
-  <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden transition-opacity" onclick="toggleSidebar(false)"></div>
-
-  <!-- SIDEBAR / DRAWER KÊNH GIỐNG DISCORD -->
-  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-[270px] max-w-[82vw] bg-discord-sidebar flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out border-r border-discord-darker">
-    <!-- Header Sidebar -->
-    <div class="h-14 px-4 flex items-center justify-between border-b border-discord-darker shrink-0">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-discord-accent flex items-center justify-center shrink-0 shadow">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
-          </svg>
-        </div>
-        <div class="truncate">
-          <h1 class="font-bold text-sm text-white leading-tight truncate">ShiftLog</h1>
-          <p class="text-[11px] text-discord-green flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-discord-green inline-block"></span>
-            Offline 100%
-          </p>
-        </div>
-      </div>
-      <button onclick="toggleSidebar(false)" class="md:hidden p-1.5 rounded-lg text-discord-muted hover:text-white hover:bg-discord-hover">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <!-- Danh sách kênh -->
-    <div class="flex-1 overflow-y-auto custom-scroll px-2 py-3 space-y-4">
-      <div>
-        <div class="px-2 mb-1.5 flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-discord-muted">Kênh nhật ký</span>
-          <button onclick="openNewChannelModal()" title="Tạo kênh mới" class="p-1 rounded hover:bg-discord-hover text-discord-muted hover:text-white transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          </button>
-        </div>
-        <div id="channelList" class="space-y-0.5">
-          <!-- Render động bằng JS -->
-        </div>
-      </div>
-
-      <!-- Thống kê nhanh cục bộ -->
-      <div class="px-3 py-2.5 mx-1 rounded-xl bg-discord-darker/60 border border-white/5 text-xs space-y-1.5">
-        <div class="flex justify-between text-discord-muted">
-          <span>Tổng log đã lưu:</span>
-          <span id="statTotalLogs" class="font-semibold text-white">0</span>
-        </div>
-        <div class="flex justify-between text-discord-muted">
-          <span>Log hôm nay:</span>
-          <span id="statTodayLogs" class="font-semibold text-discord-green">0</span>
-        </div>
-        <div class="flex justify-between text-discord-muted">
-          <span>Gemini AI:</span>
-          <span id="statAiStatus" class="font-semibold text-discord-yellow">Chưa gắn key</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Nút Báo cáo & Cài đặt dưới đáy Sidebar -->
-    <div class="p-2.5 bg-discord-darker/80 border-t border-white/5 space-y-2 shrink-0">
-      <button onclick="openReportModal()" class="w-full py-2.5 px-3 rounded-xl bg-discord-accent hover:bg-discord-accentHover active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Xuất báo cáo ngày
-      </button>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="openSettingsModal()" class="py-2 px-2 rounded-lg bg-discord-input hover:bg-discord-hover text-xs font-medium text-discord-text flex items-center justify-center gap-1.5 transition">
-          <span>⚙️</span> Cài đặt
-        </button>
-        <button onclick="openBackupModal()" class="py-2 px-2 rounded-lg bg-discord-input hover:bg-discord-hover text-xs font-medium text-discord-text flex items-center justify-center gap-1.5 transition">
-          <span>💾</span> Sao lưu
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- KHU VỰC CHÍNH (CHAT LOG) -->
-  <main class="flex-1 flex flex-col bg-discord-bg min-w-0 h-full relative">
-    <!-- Top Bar -->
-    <header class="h-14 px-3 flex items-center justify-between border-b border-discord-darker bg-discord-bg/95 backdrop-blur shrink-0 z-10">
-      <div class="flex items-center gap-2 min-w-0">
-        <button onclick="toggleSidebar(true)" class="md:hidden p-2 -ml-1 rounded-lg text-discord-muted hover:text-white hover:bg-discord-hover active:bg-discord-hover">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span class="text-discord-muted text-xl font-medium">#</span>
-          <h2 id="currentChannelTitle" class="font-bold text-white text-base truncate">ca-ngay</h2>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Bộ lọc ngày -->
-        <div class="relative flex items-center">
-          <input type="date" id="filterDate" onchange="onFilterDateChange()" class="bg-discord-darker text-discord-text text-xs px-2 py-1.5 rounded-lg border border-white/10 focus:outline-none focus:border-discord-accent max-w-[125px]">
-          <button id="clearDateFilterBtn" onclick="clearDateFilter()" title="Xem tất cả ngày" class="hidden ml-1 p-1 rounded bg-discord-hover text-discord-muted hover:text-white text-xs">✕</button>
-        </div>
-        <!-- Nút Báo cáo nhanh trên topbar mobile -->
-        <button onclick="openReportModal()" title="Xuất báo cáo ngày" class="p-2 rounded-lg bg-discord-accent/20 text-indigo-300 hover:bg-discord-accent hover:text-white transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        </button>
-        <!-- Nút Cài đặt -->
-        <button onclick="openSettingsModal()" title="Cài đặt Gemini & Hệ thống" class="p-2 rounded-lg text-discord-muted hover:text-white hover:bg-discord-hover transition">
-          <span class="text-base leading-none">⚙️</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Danh sách tin nhắn / log -->
-    <div id="messagesContainer" class="flex-1 overflow-y-auto custom-scroll px-3 py-4 space-y-3 select-text">
-      <!-- Render động bằng JS -->
-    </div>
-
-    <!-- Thanh nhập liệu ở dưới cùng (tối ưu 1 tay mobile) -->
-    <footer class="px-2.5 pb-3 pt-2 bg-discord-bg border-t border-white/5 shrink-0">
-      <!-- Hàng Tag chọn nhanh 1 chạm -->
-      <div id="quickTags" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
-        <!-- Render động bằng JS -->
-      </div>
-
-      <!-- Xem trước ảnh đã đính kèm trước khi gửi -->
-      <div id="imagePreviewBar" class="hidden mb-2 p-2 rounded-xl bg-discord-darker flex items-center justify-between gap-2 border border-white/10">
-        <div class="flex items-center gap-2 min-w-0">
-          <img id="imagePreviewThumb" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover border border-white/10">
-          <div class="text-xs min-w-0">
-            <p class="text-white font-medium truncate">Ảnh đã nén sẵn sàng</p>
-            <p id="imagePreviewSize" class="text-discord-muted">~0 KB</p>
+    <!-- SIDEBAR / DRAWER KÊNH GIỐNG DISCORD -->
+    <aside id="sidebar">
+      <div class="h-14 px-4 flex items-center justify-between border-b border-discord-darker shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-discord-accent flex items-center justify-center shrink-0 shadow">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="font-bold text-sm text-white leading-tight truncate">ShiftLog</h1>
+            <p class="text-[11px] text-discord-green flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-discord-green inline-block"></span>
+              Offline 100%
+            </p>
           </div>
         </div>
-        <button onclick="clearPendingImage()" class="p-1.5 rounded-lg bg-discord-red/20 text-red-400 hover:bg-discord-red hover:text-white transition text-xs font-medium">Bỏ ảnh</button>
-      </div>
-
-      <!-- Form nhập ghi chú -->
-      <div class="flex items-end gap-2 bg-discord-input rounded-2xl p-1.5 border border-white/5 focus-within:border-discord-accent transition">
-        <!-- Nút chụp ảnh / đính kèm từ camera -->
-        <label class="p-2.5 rounded-xl text-discord-muted hover:text-white hover:bg-discord-hover active:bg-discord-hover cursor-pointer shrink-0 transition" title="Chụp hoặc chọn ảnh">
-          <input type="file" id="imageInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-        </label>
-
-        <!-- Ô gõ ghi chú -->
-        <textarea id="messageInput" rows="1" placeholder="Ghi nhanh sự cố, việc đã làm..." class="flex-1 bg-transparent text-white placeholder-discord-muted text-sm py-2.5 px-1 max-h-28 focus:outline-none resize-none leading-snug" oninput="autoResizeTextarea(this)" onkeydown="handleInputKeydown(event)"></textarea>
-
-        <!-- Nút Gửi -->
-        <button id="sendBtn" onclick="sendMessage()" class="p-2.5 rounded-xl bg-discord-accent hover:bg-discord-accentHover active:scale-95 text-white shrink-0 transition shadow">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
+        <button type="button" onclick="toggleSidebar(false)" class="mobile-only icon-btn" aria-label="Đóng kênh">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-    </footer>
-  </main>
 
-  <!--
+      <div class="flex-1 overflow-y-auto custom-scroll px-2 py-3 space-y-4">
+        <div>
+          <div class="px-2 mb-1.5 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-discord-muted">Kênh nhật ký</span>
+            <button type="button" onclick="open
