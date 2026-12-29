@@ -89,16 +89,6 @@
     .channel-badge { font-size: 10px; padding: 2px 6px; border-radius: 99px; background: var(--darker); color: var(--muted); flex-shrink: 0; }
     .channel-btn.active .channel-badge { background: var(--accent); color: #fff; }
 
-    .stats-box {
-      margin: 0 4px; padding: 10px 12px; border-radius: 12px;
-      background: rgba(30, 31, 34, 0.7); border: 1px solid var(--border);
-      font-size: 12px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .stat-row { display: flex; justify-content: space-between; color: var(--muted); }
-    .stat-val { font-weight: 600; color: #fff; }
-    .stat-green { color: var(--green); }
-    .stat-yellow { color: var(--yellow); }
-
     .sb-footer {
       padding: 10px; background: rgba(30, 31, 34, 0.85); border-top: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
@@ -127,7 +117,6 @@
       border-radius: 8px; padding: 6px 8px; font-size: 12px; max-width: 128px; outline: none;
     }
 
-    /* Thanh thẻ Thông tin */
     .card-bar {
       padding: 8px 10px; background: rgba(30, 31, 34, 0.65); border-bottom: 1px solid var(--border);
       display: flex; align-items: center; gap: 8px; flex-shrink: 0;
@@ -175,7 +164,6 @@
     .log-key { color: var(--muted); font-weight: 600; }
     .msg-img { margin-top: 8px; max-height: 220px; max-width: 100%; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; display: block; }
 
-    /* Form sổ ra khi bấm thẻ Thông tin */
     .bottom-bar {
       padding: 8px 10px calc(12px + env(safe-area-inset-bottom));
       background: var(--bg); border-top: 1px solid var(--border); flex-shrink: 0; z-index: 10;
@@ -291,12 +279,6 @@
           <div class="sb-section-head"><span>Kênh cố định</span></div>
           <div id="channelList" class="channel-list"></div>
         </div>
-
-        <div class="stats-box">
-          <div class="stat-row"><span>Tổng log đã lưu:</span><span id="statTotalLogs" class="stat-val">0</span></div>
-          <div class="stat-row"><span>Log hôm nay:</span><span id="statTodayLogs" class="stat-val stat-green">0</span></div>
-          <div class="stat-row"><span>Gemini AI:</span><span id="statAiStatus" class="stat-val stat-yellow">Chưa gắn key</span></div>
-        </div>
       </div>
 
       <div class="sb-footer">
@@ -325,7 +307,6 @@
         </div>
       </header>
 
-      <!-- CHỈ CÓ THẺ THÔNG TIN -->
       <div class="card-bar">
         <button type="button" id="infoCardChip" class="info-card-chip" onclick="toggleInfoDrawer()">
           <span>📋</span>
@@ -333,10 +314,8 @@
         </button>
       </div>
 
-      <!-- DANH SÁCH LOG -->
       <div id="messagesContainer"></div>
 
-      <!-- FORM SỔ RA KHI BẤM THẺ THÔNG TIN -->
       <footer id="infoFormDrawer" class="bottom-bar hidden">
         <div class="drawer-card">
           <div class="drawer-head">
@@ -853,18 +832,15 @@
     }
 
     function updateStats() {
-      const todayKey = getTodayDateKey();
-      document.getElementById('statTotalLogs').textContent = messages.length;
-      document.getElementById('statTodayLogs').textContent = messages.filter(m => m.dateKey === todayKey).length;
       const hasKey = Boolean(settings.apiKey && settings.apiKey.trim());
-      const statusEl = document.getElementById('statAiStatus');
       const badgeEl = document.getElementById('aiKeyBadge');
+      if (!badgeEl) return;
       if (hasKey) {
-        statusEl.textContent = 'Sẵn sàng'; statusEl.className = 'stat-val stat-green';
-        badgeEl.textContent = settings.model; badgeEl.className = 'badge badge-ok';
+        badgeEl.textContent = settings.model;
+        badgeEl.className = 'badge badge-ok';
       } else {
-        statusEl.textContent = 'Chưa gắn key'; statusEl.className = 'stat-val stat-yellow';
-        badgeEl.textContent = 'Chưa có key'; badgeEl.className = 'badge badge-warn';
+        badgeEl.textContent = 'Chưa có key';
+        badgeEl.className = 'badge badge-warn';
       }
     }
 
