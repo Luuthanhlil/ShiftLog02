@@ -53,7 +53,9 @@
     }
 
     .app-shell {
-      display: flex; width: 100%; height: 100dvh; position: relative; overflow: hidden;
+      --app-vh: 100dvh;
+      --kb-offset: 0px;
+      display: flex; width: 100%; height: var(--app-vh); position: relative; overflow: hidden;
       background:
         radial-gradient(900px 420px at 85% -10%, rgba(59, 130, 246, 0.11), transparent 60%),
         radial-gradient(700px 360px at 10% 105%, rgba(34, 211, 238, 0.06), transparent 60%),
@@ -235,12 +237,16 @@
     .msg-author { font-size: 14px; font-weight: 700; color: #fff; }
     .msg-time { font-size: 11px; color: var(--muted); margin-left: 6px; }
     .info-tag {
-      display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px;
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-left: 6px; padding: 2px 8px; border-radius: 99px;
       font-size: 11px; font-weight: 600; background: var(--accent-soft); color: #93c5fd;
       border: 1px solid rgba(59, 130, 246, 0.28);
     }
-    .log-fields { margin-top: 7px; display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 13px; line-height: 1.45; }
-    .log-key { color: var(--muted); font-weight: 600; }
+    .log-fields { margin-top: 7px; display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 13px; line-height: 1.45; }
+    .log-key {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--muted); font-weight: 600;
+    }
     .msg-img {
       margin-top: 9px; max-height: 220px; max-width: 100%; border-radius: 12px;
       border: 1px solid var(--border); cursor: pointer; display: block;
@@ -248,12 +254,14 @@
     }
     .msg-img:hover { transform: scale(1.012); border-color: var(--accent); }
 
-    /* Drawer Thông tin */
+    /* Drawer Thông tin (hỗ trợ cuộn mượt khi bàn phím mở) */
     .bottom-bar {
-      padding: 8px 10px calc(12px + env(safe-area-inset-bottom));
-      background: rgba(18, 23, 32, 0.92); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border-strong); flex-shrink: 0; z-index: 10;
-      max-height: 65dvh; overflow-y: auto;
+      padding: 8px 10px calc(14px + var(--kb-offset) + env(safe-area-inset-bottom));
+      background: rgba(18, 23, 32, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong); flex-shrink: 0; z-index: 25;
+      max-height: calc(var(--app-vh) - 64px);
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain; touch-action: pan-y;
       animation: drawerSlideUp 0.26s var(--ease-out);
     }
     @keyframes drawerSlideUp {
@@ -269,10 +277,14 @@
     .drawer-title { font-size: 13px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .form-full { grid-column: 1 / -1; }
-    .mini-label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 3px; }
+    .mini-label {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 3px;
+    }
     .mini-input, .mini-textarea {
       width: 100%; background: var(--input); color: #fff; border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
+      touch-action: pan-y;
       transition: border-color 0.16s var(--ease-out), background 0.16s var(--ease-out);
     }
     .mini-input:focus, .mini-textarea:focus { border-color: var(--accent); background: #2a364b; }
@@ -448,31 +460,31 @@
 
           <div class="form-grid">
             <div>
-              <label class="mini-label">Ngày</label>
+              <label class="mini-label"><span>📅</span> Ngày</label>
               <input type="date" id="fDate" class="mini-input">
             </div>
             <div>
-              <label class="mini-label">Mã máy</label>
+              <label class="mini-label"><span>🏷️</span> Mã máy</label>
               <input type="text" id="fMachineCode" class="mini-input" placeholder="VD: MC-01">
             </div>
             <div class="form-full">
-              <label class="mini-label">Tên máy</label>
+              <label class="mini-label"><span>⚙️</span> Tên máy</label>
               <input type="text" id="fMachineName" class="mini-input" placeholder="VD: Máy chiên, Máy hấp...">
             </div>
             <div class="form-full">
-              <label class="mini-label">Lỗi</label>
+              <label class="mini-label"><span>⚠️</span> Lỗi</label>
               <input type="text" id="fError" class="mini-input" placeholder="VD: Quá nhiệt, lệch tia...">
             </div>
             <div class="form-full">
-              <label class="mini-label">Nguyên nhân</label>
+              <label class="mini-label"><span>🔍</span> Nguyên nhân</label>
               <input type="text" id="fCause" class="mini-input" placeholder="VD: Kẹt quạt, lỏng cos...">
             </div>
             <div class="form-full">
-              <label class="mini-label">Cách xử lý</label>
+              <label class="mini-label"><span>🔧</span> Cách xử lý</label>
               <textarea id="fAction" class="mini-textarea" placeholder="VD: Vệ sinh, cân chỉnh, chạy thử..."></textarea>
             </div>
             <div class="form-full">
-              <label class="mini-label">Vật tư thay thế (Nếu có)</label>
+              <label class="mini-label"><span>🧩</span> Vật tư thay thế (Nếu có)</label>
               <input type="text" id="fPart" class="mini-input" placeholder="VD: Keo nhiệt, contactor 24V...">
             </div>
           </div>
@@ -642,6 +654,16 @@
       { id: 'ghi-chu-nhanh', label: 'Ghi chú nhanh' }
     ];
 
+    const LOG_FIELD_META = [
+      { key: 'dateKey', label: 'Ngày', icon: '📅', format: v => formatDateVN(v), alwaysShow: true },
+      { key: 'machineName', label: 'Tên máy', icon: '⚙️' },
+      { key: 'machineCode', label: 'Mã máy', icon: '🏷️' },
+      { key: 'error', label: 'Lỗi', icon: '⚠️' },
+      { key: 'cause', label: 'Nguyên nhân', icon: '🔍' },
+      { key: 'action', label: 'Cách xử lý', icon: '🔧' },
+      { key: 'part', label: 'Vật tư thay thế', icon: '🧩' }
+    ];
+
     let db = null;
     let messages = [];
     let activeChannelId = 'bao-duong';
@@ -656,6 +678,39 @@
       apiKey: localStorage.getItem('shiftlog_geminiKey') || '',
       model: localStorage.getItem('shiftlog_geminiModel') || 'gemini-3.5-flash-lite'
     };
+
+    function syncViewportKeyboardOffset() {
+      const shell = document.querySelector('.app-shell');
+      if (!shell) return;
+      const vv = window.visualViewport;
+      if (!vv) {
+        shell.style.setProperty('--app-vh', `${window.innerHeight}px`);
+        shell.style.setProperty('--kb-offset', '0px');
+        return;
+      }
+      const kbOffset = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      shell.style.setProperty('--app-vh', `${Math.round(vv.height)}px`);
+      shell.style.setProperty('--kb-offset', `${kbOffset}px`);
+    }
+
+    function setupDrawerKeyboardScroll() {
+      const drawer = document.getElementById('infoFormDrawer');
+      if (!drawer) return;
+      drawer.addEventListener('focusin', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+        if (!target.matches('input, textarea, select')) return;
+        setTimeout(() => {
+          syncViewportKeyboardOffset();
+          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }, 180);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportKeyboardOffset);
+        window.visualViewport.addEventListener('scroll', syncViewportKeyboardOffset);
+      }
+      window.addEventListener('resize', syncViewportKeyboardOffset);
+    }
 
     function openDatabase() {
       return new Promise((resolve, reject) => {
@@ -817,7 +872,10 @@
       document.getElementById('fAction').value = '';
       document.getElementById('fPart').value = '';
       clearPendingImage();
-      document.getElementById('infoFormDrawer').classList.remove('hidden');
+      const drawer = document.getElementById('infoFormDrawer');
+      drawer.classList.remove('hidden');
+      drawer.scrollTop = 0;
+      syncViewportKeyboardOffset();
       setTimeout(() => document.getElementById('fMachineName').focus(), 90);
     }
 
@@ -929,7 +987,7 @@
             <div class="empty-hash">📋</div>
             <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">#${escapeHtml(getChannelLabel(activeChannelId))}</div>
             <div style="font-size:13px;max-width:300px;line-height:1.5">
-              Bấm thẻ <b>Thông tin</b> ở thanh phía trên để điền Ngày, Tên máy, Mã máy, Lỗi, Nguyên nhân, Cách xử lý, Vật tư thay thế.
+              Bấm thẻ <b>📋 Thông tin</b> ở thanh phía trên để điền Ngày, Tên máy, Mã máy, Lỗi, Nguyên nhân, Cách xử lý, Vật tư thay thế.
             </div>
           </div>
         `;
@@ -941,9 +999,17 @@
       for (const msg of filtered) {
         if (msg.dateKey !== lastDateKey) {
           lastDateKey = msg.dateKey;
-          html += `<div class="date-divider">${formatDateVN(msg.dateKey)}</div>`;
+          html += `<div class="date-divider">📅 ${formatDateVN(msg.dateKey)}</div>`;
         }
         const flashClass = msg.id === lastSavedMessageId ? ' just-saved' : '';
+        const fieldsHtml = LOG_FIELD_META
+          .filter(f => f.alwaysShow || Boolean(msg[f.key]))
+          .map(f => {
+            const rawVal = f.format ? f.format(msg[f.key]) : msg[f.key];
+            return `<div><span class="log-key">${f.icon} ${f.label}:</span> ${escapeHtml(rawVal)}</div>`;
+          })
+          .join('');
+
         html += `
           <div class="msg-row${flashClass}">
             <div class="avatar">${escapeHtml((msg.author || 'T').charAt(0).toUpperCase())}</div>
@@ -951,20 +1017,12 @@
               <div class="msg-head">
                 <div>
                   <span class="msg-author">${escapeHtml(msg.author || settings.userName)}</span>
-                  <span class="info-tag">Thông tin</span>
+                  <span class="info-tag">📋 Thông tin</span>
                   <span class="msg-time">${formatTimeHHMM(msg.createdAt)}</span>
                 </div>
                 <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:13px" onclick="requestDeleteMessage('${msg.id}')" title="Xóa">🗑️</button>
               </div>
-              <div class="log-fields">
-                <div><span class="log-key">Ngày:</span> ${escapeHtml(formatDateVN(msg.dateKey))}</div>
-                ${msg.machineName ? `<div><span class="log-key">Tên máy:</span> ${escapeHtml(msg.machineName)}</div>` : ''}
-                ${msg.machineCode ? `<div><span class="log-key">Mã máy:</span> ${escapeHtml(msg.machineCode)}</div>` : ''}
-                ${msg.error ? `<div><span class="log-key">Lỗi:</span> ${escapeHtml(msg.error)}</div>` : ''}
-                ${msg.cause ? `<div><span class="log-key">Nguyên nhân:</span> ${escapeHtml(msg.cause)}</div>` : ''}
-                ${msg.action ? `<div><span class="log-key">Cách xử lý:</span> ${escapeHtml(msg.action)}</div>` : ''}
-                ${msg.part ? `<div><span class="log-key">Vật tư thay thế:</span> ${escapeHtml(msg.part)}</div>` : ''}
-              </div>
+              <div class="log-fields">${fieldsHtml}</div>
               ${msg.image ? `<img class="msg-img" src="${msg.image}" alt="Ảnh" onclick="viewFullImage('${msg.image}')">` : ''}
             </div>
           </div>
@@ -1291,6 +1349,8 @@ ${rawLog}`;
     }
 
     async function initApp() {
+      setupDrawerKeyboardScroll();
+      syncViewportKeyboardOffset();
       try {
         db = await openDatabase();
         messages = await dbGetAll('messages');
