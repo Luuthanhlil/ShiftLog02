@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shiftlog-v1';
+const CACHE_NAME = 'shiftlog-v3';
 const ASSETS = [
   './',
   './index.html',
