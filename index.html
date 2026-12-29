@@ -1328,28 +1328,20 @@
           ? `Ca 2 : ${settings.userName} (18:00-06:00)`
           : `${settings.userName} (${shiftLabel})`;
 
-      if (dayLogs.length === 0) {
-        return `Chào anh, em tổ KTS\nThông tin công việc đã thực hiện ngày\n${formatDateVN(dateKey)}: của đội KTS.\n${caText}\n- Chưa có ghi chú công việc nào trong ngày.`;
-      }
-
       const lines = [
         `Chào anh, em tổ KTS`,
         `Thông tin công việc đã thực hiện ngày`,
-        `${formatDateVN(dateKey)}: của đội KTS.`,
-        `${caText}`
+        `${formatDateVN(dateKey)}: của đội KTS.`, `Ca Thiện`,
+        `${caText}`,
+        `- Kiểm tra máy phân cỡ, máy đếm con, cân tổng nguyên liệu, hệ thống cân băng tải năm dũng, các máy công cụ trong phân xưởng sản xuất.`,
+        `- Cân chỉnh máy lột xẻ`
       ];
 
       for (const m of dayLogs) {
         const tenMay = m.machineName || 'Máy';
         const maMay = m.machineCode ? ` ${m.machineCode}` : '';
-        const detailParts = [
-          m.error ? `${m.error}` : '',
-          m.cause ? `${m.cause}` : '',
-          m.action ? `${m.action}` : '',
-          m.part ? `Vật tư: ${m.part}` : ''
-        ].filter(Boolean);
-        const detailText = detailParts.length > 0 ? ` (${detailParts.join(', ')})` : '';
-        lines.push(`- Kiểm tra ${tenMay}${maMay}${detailText}`);
+        const loiText = m.error ? ` (${m.error})` : '';
+        lines.push(`- Kiểm tra ${tenMay}${maMay}${loiText}`);
       }
 
       return lines.join('\n');
@@ -1393,20 +1385,14 @@
       }
       statusEl.textContent = 'Đang gọi Gemini AI...';
       try {
-        const prompt = `Viết lại nhật ký công việc sau theo ĐÚNG văn phong và bố cục mẫu báo cáo Zalo của tổ KTS dưới đây.
-Mẫu chuẩn:
-Chào anh, em tổ KTS
-Thông tin công việc đã thực hiện ngày
-${formatDateVN(dateKey)}: của đội KTS.
-Ca 1 : ${settings.userName} (6-18h)
-- Kiểm tra máy ... (lỗi, nguyên nhân, đã xử lý)
-- Thay vật tư ... máy ...
-
-Yêu cầu:
-- Giữ câu mở đầu đúng như mẫu.
-- Mỗi đầu việc là 1 gạch đầu dòng ngắn gọn, ghi rõ tên máy, mã máy, lỗi/nguyên nhân/xử lý và vật tư (nếu có).
-- Tuyệt đối không bịa thêm dữ kiện không có trong log.
-- Không dùng ký tự Markdown thừa (như **, ##) để dán thẳng vào Zalo cho đẹp.
+        const prompt = `Viết lại nhật ký công việc sau theo ĐÚNG văn phong và bố cục mẫu báo cáo Zalo của tổ KTS.
+Yêu cầu bắt buộc:
+- Giữ nguyên câu mở đầu và thông tin ngày/ca.
+- Luôn đặt 2 dòng sau ở đầu danh sách:
+  - Kiểm tra máy phân cỡ, máy đếm con, cân tổng nguyên liệu, hệ thống cân băng tải năm dũng, các máy công cụ trong phân xưởng sản xuất.
+  - Cân chỉnh máy lột xẻ
+- Các dòng máy tiếp theo: chỉ nêu tên máy, mã máy và mở ngoặc ghi LỖI (nếu có); KHÔNG nêu nguyên nhân, xử lý hay vật tư thay thế.
+- Không bịa thêm dữ kiện, không dùng ký tự Markdown thừa (**, ##).
 
 Dữ liệu log:
 ${rawLog}`;
