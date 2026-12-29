@@ -1,46 +1,16 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ShiftLog — Nhật ký ca Offline</title>
 
-  <!-- PWA Manifest & Icon khớp đúng 192.jpg / 512.jpg trên GitHub Pages -->
+  <!-- PWA Manifest & Icon khớp đúng file 192.jpg / 512.jpg trên GitHub Pages -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#2b2d31">
   <link rel="icon" type="image/jpeg" sizes="192x192" href="./192.jpg">
   <link rel="icon" type="image/jpeg" sizes="512x512" href="./512.jpg">
   <link rel="apple-touch-icon" sizes="192x192" href="./192.jpg">
-
-  <!-- Tailwind CSS (dự phòng bằng CSS thuần bên dưới nếu mất mạng/CDN chậm) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            discord: {
-              bg: '#313338',
-              sidebar: '#2b2d31',
-              darker: '#1e1f22',
-              input: '#383a40',
-              hover: '#3f4147',
-              text: '#dbdee1',
-              muted: '#949ba4',
-              accent: '#5865f2',
-              accentHover: '#4752c4',
-              green: '#23a55a',
-              red: '#da373c',
-              yellow: '#f0b232'
-            }
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     :root {
@@ -56,33 +26,44 @@
       --green: #23a55a;
       --red: #da373c;
       --yellow: #f0b232;
+      --border: rgba(255, 255, 255, 0.08);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
       padding: 0;
-      height: 100dvh;
       width: 100%;
+      height: 100dvh;
       overflow: hidden;
-      background-color: var(--darker);
+      background: var(--darker);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overscroll-behavior-y: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
+    button, input, textarea, select, label {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Bố cục chính */
     .app-shell {
       display: flex;
-      height: 100dvh;
       width: 100%;
+      height: 100dvh;
       position: relative;
       overflow: hidden;
       background: var(--darker);
     }
 
-    /* Overlay & Sidebar mobile (hoạt động độc lập với Tailwind) */
+    /* Overlay & Sidebar mobile */
     #sidebarOverlay {
       display: none;
       position: fixed;
@@ -90,7 +71,7 @@
       background: rgba(0, 0, 0, 0.65);
       z-index: 30;
     }
-    #sidebarOverlay.overlay-open { display: block; }
+    #sidebarOverlay.open { display: block; }
 
     #sidebar {
       position: fixed;
@@ -107,11 +88,11 @@
       transform: translateX(-100%);
       transition: transform 0.2s ease-out;
     }
-    #sidebar.sidebar-open { transform: translateX(0); }
+    #sidebar.open { transform: translateX(0); }
 
     @media (min-width: 768px) {
-      #sidebarOverlay, #sidebarOverlay.overlay-open { display: none !important; }
-      #sidebar, #sidebar.sidebar-open {
+      #sidebarOverlay, #sidebarOverlay.open { display: none !important; }
+      #sidebar, #sidebar.open {
         position: static;
         transform: none;
         flex-shrink: 0;
@@ -119,6 +100,159 @@
       .mobile-only { display: none !important; }
     }
 
+    .sb-header {
+      height: 56px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--darker);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--green);
+      margin: 2px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot-green {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .sb-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sb-section-head {
+      padding: 0 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .channel-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .channel-btn:hover { background: rgba(63, 65, 71, 0.65); color: var(--text); }
+    .channel-btn.active {
+      background: var(--hover);
+      color: #fff;
+      font-weight: 600;
+    }
+    .channel-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .channel-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--darker);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .channel-btn.active .channel-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .stats-box {
+      margin: 0 4px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(30, 31, 34, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .stat-val { font-weight: 600; color: #fff; }
+    .stat-green { color: var(--green); }
+    .stat-yellow { color: var(--yellow); }
+
+    .sb-footer {
+      padding: 10px;
+      background: rgba(30, 31, 34, 0.85);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sb-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Khu vực chat chính */
     .main-area {
       flex: 1;
       min-width: 0;
@@ -127,51 +261,293 @@
       flex-direction: column;
       background: var(--bg);
     }
-
     .top-bar {
       height: 56px;
-      padding: 0 12px;
+      padding: 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       border-bottom: 1px solid var(--darker);
       background: var(--bg);
       flex-shrink: 0;
       z-index: 10;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .top-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover, .icon-btn:active {
+      background: var(--hover);
+      color: #fff;
+    }
+    .icon-btn-accent {
+      background: rgba(88, 101, 242, 0.22);
+      color: #c7d2fe;
+    }
+
+    .date-input {
+      background: var(--darker);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      max-width: 128px;
+      outline: none;
     }
 
     #messagesContainer {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 16px 12px;
+      padding: 14px 12px;
       -webkit-overflow-scrolling: touch;
-      user-select: text;
+    }
+    .empty-state {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+    .empty-hash {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .date-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .date-divider::before, .date-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 12px;
+    }
+    .msg-row:hover { background: rgba(43, 45, 49, 0.55); }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .msg-body { flex: 1; min-width: 0; }
+    .msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .msg-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .msg-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .msg-text {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-img {
+      margin-top: 8px;
+      max-height: 220px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+    .tag-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 4px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(88, 101, 242, 0.25);
+      color: #c7d2fe;
+    }
+    .tag-warn { background: rgba(240, 178, 50, 0.22); color: #fcd34d; }
+    .tag-ok { background: rgba(35, 165, 90, 0.22); color: #86efac; }
+
+    /* Thanh nhập liệu dưới đáy */
     .bottom-bar {
       padding: 8px 10px calc(12px + env(safe-area-inset-bottom));
       background: var(--bg);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--border);
       flex-shrink: 0;
       z-index: 10;
     }
+    .quick-tags {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .quick-tags::-webkit-scrollbar { display: none; }
+    .qtag-btn {
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .qtag-btn:active { background: var(--accent); color: #fff; }
 
-    .icon-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      border-radius: 10px;
+    .preview-bar {
+      margin-bottom: 8px;
       padding: 8px;
+      border-radius: 12px;
+      background: var(--darker);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .preview-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .preview-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+    }
+    .composer textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 8px 4px;
+      max-height: 112px;
+      resize: none;
+      outline: none;
+    }
+    .composer textarea::placeholder { color: var(--muted); }
+
+    /* Nút bấm dùng chung */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      touch-action: manipulation;
+      gap: 6px;
     }
-    .icon-btn:active { background: var(--hover); color: #fff; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:active { background: var(--accent-hover); }
+    .btn-secondary { background: var(--input); color: var(--text); }
+    .btn-secondary:active { background: var(--hover); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-danger { background: rgba(218, 55, 60, 0.2); color: #fca5a5; }
+    .btn-danger-solid { background: var(--red); color: #fff; }
+    .btn-send {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      padding: 0;
+      flex-shrink: 0;
+    }
 
-    /* Modal hiển thị chuẩn bằng class .is-open */
+    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -183,51 +559,997 @@
       justify-content: center;
     }
     .modal-backdrop.is-open { display: flex; }
-
     #confirmModal { z-index: 70; }
-    #toast { z-index: 80; }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .custom-scroll::-webkit-scrollbar { width: 5px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: var(--darker); border-radius: 4px; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90dvh;
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    .modal-card-lg { max-width: 640px; }
+    .modal-card-sm { max-width: 320px; }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--darker);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; color: #fff; }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-foot {
+      padding: 10px 14px;
+      background: rgba(30, 31, 34, 0.75);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--darker);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field-textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .info-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(35, 165, 90, 0.12);
+      border: 1px solid rgba(35, 165, 90, 0.3);
+      font-size: 12px;
+      color: #bbf7d0;
+      line-height: 1.4;
+    }
+    .ai-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(30, 31, 34, 0.8);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .badge-warn { background: rgba(240, 178, 50, 0.2); color: var(--yellow); }
+    .badge-ok { background: rgba(35, 165, 90, 0.2); color: var(--green); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      padding: 8px 16px;
+      border-radius: 99px;
+      background: var(--darker);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    #viewerImg {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Lớp phủ nền tối khi mở drawer kênh trên mobile -->
+    <!-- Lớp phủ nền tối trên mobile -->
     <div id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 
-    <!-- SIDEBAR / DRAWER KÊNH GIỐNG DISCORD -->
+    <!-- SIDEBAR / DRAWER KÊNH -->
     <aside id="sidebar">
-      <div class="h-14 px-4 flex items-center justify-between border-b border-discord-darker shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-discord-accent flex items-center justify-center shrink-0 shadow">
-            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
-            </svg>
-          </div>
-          <div class="truncate">
-            <h1 class="font-bold text-sm text-white leading-tight truncate">ShiftLog</h1>
-            <p class="text-[11px] text-discord-green flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-discord-green inline-block"></span>
-              Offline 100%
-            </p>
+      <div class="sb-header">
+        <div class="brand">
+          <div class="brand-icon">S</div>
+          <div>
+            <p class="brand-title">ShiftLog</p>
+            <p class="brand-sub"><span class="dot-green"></span>Offline 100%</p>
           </div>
         </div>
-        <button type="button" onclick="toggleSidebar(false)" class="mobile-only icon-btn" aria-label="Đóng kênh">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button type="button" class="icon-btn mobile-only" onclick="toggleSidebar(false)" aria-label="Đóng menu">✕</button>
       </div>
 
-      <div class="flex-1 overflow-y-auto custom-scroll px-2 py-3 space-y-4">
+      <div class="sb-body">
         <div>
-          <div class="px-2 mb-1.5 flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-discord-muted">Kênh nhật ký</span>
-            <button type="button" onclick="open
+          <div class="sb-section-head">
+            <span>Kênh nhật ký</span>
+            <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:18px" onclick="openNewChannelModal()" title="Tạo kênh mới">+</button>
+          </div>
+          <div id="channelList" class="channel-list"></div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stat-row"><span>Tổng log đã lưu:</span><span id="statTotalLogs" class="stat-val">0</span></div>
+          <div class="stat-row"><span>Log hôm nay:</span><span id="statTodayLogs" class="stat-val stat-green">0</span></div>
+          <div class="stat-row"><span>Gemini AI:</span><span id="statAiStatus" class="stat-val stat-yellow">Chưa gắn key</span></div>
+        </div>
+      </div>
+
+      <div class="sb-footer">
+        <button type="button" class="btn btn-primary" onclick="openReportModal()">📄 Xuất báo cáo ngày</button>
+        <div class="sb-footer-grid">
+          <button type="button" class="btn btn-secondary" onclick="openSettingsModal()">⚙️ Cài đặt</button>
+          <button type="button" class="btn btn-secondary" onclick="openBackupModal()">💾 Sao lưu</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC CHÍNH -->
+    <main class="main-area">
+      <header class="top-bar">
+        <div class="top-left">
+          <button type="button" class="icon-btn mobile-only" onclick="toggleSidebar(true)" aria-label="Mở menu">☰</button>
+          <span style="color:var(--muted);font-size:20px;font-weight:500">#</span>
+          <h2 id="currentChannelTitle" class="top-title">ca-ngay</h2>
+        </div>
+
+        <div class="top-right">
+          <input type="date" id="filterDate" class="date-input" onchange="onFilterDateChange()">
+          <button type="button" id="clearDateFilterBtn" class="icon-btn hidden" style="width:28px;height:28px;font-size:12px" onclick="clearDateFilter()" title="Xem tất cả ngày">✕</button>
+          <button type="button" class="icon-btn icon-btn-accent" onclick="openReportModal()" title="Xuất báo cáo">📄</button>
+          <button type="button" class="icon-btn" onclick="openSettingsModal()" title="Cài đặt">⚙️</button>
+        </div>
+      </header>
+
+      <div id="messagesContainer"></div>
+
+      <footer class="bottom-bar">
+        <div id="quickTags" class="quick-tags"></div>
+
+        <div id="imagePreviewBar" class="preview-bar hidden">
+          <div class="preview-left">
+            <img id="imagePreviewThumb" class="preview-thumb" src="" alt="Preview">
+            <div>
+              <div style="font-size:12px;color:#fff;font-weight:600">Ảnh đã nén sẵn sàng</div>
+              <div id="imagePreviewSize" style="font-size:11px;color:var(--muted)">~0 KB</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:12px" onclick="clearPendingImage()">Bỏ ảnh</button>
+        </div>
+
+        <div class="composer">
+          <label class="icon-btn" style="cursor:pointer" title="Chụp hoặc chọn ảnh">
+            <input type="file" id="imageInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
+            📷
+          </label>
+          <textarea id="messageInput" rows="1" placeholder="Ghi nhanh sự cố, việc đã làm..." oninput="autoResizeTextarea(this)" onkeydown="handleInputKeydown(event)"></textarea>
+          <button type="button" id="sendBtn" class="btn btn-primary btn-send" onclick="sendMessage()" aria-label="Gửi">➤</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL: TẠO KÊNH MỚI -->
+  <div id="newChannelModal" class="modal-backdrop">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h3>Tạo kênh nhật ký mới</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('newChannelModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label">Tên kênh (không dấu, viết liền)</label>
+          <input type="text" id="newChannelName" class="field-input" placeholder="vi-du: day-chuyen-2">
+        </div>
+        <div>
+          <label class="field-label">Mô tả ngắn (tùy chọn)</label>
+          <input type="text" id="newChannelDesc" class="field-input" placeholder="Ghi chú thiết bị dây chuyền 2">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('newChannelModal')">Hủy</button>
+        <button type="button" class="btn btn-primary" onclick="createNewChannel()">Tạo kênh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM ẢNH PHÓNG TO -->
+  <div id="imageViewerModal" class="modal-backdrop" onclick="closeModal('imageViewerModal')">
+    <img id="viewerImg" src="" alt="Ảnh phóng to" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- MODAL: XUẤT BÁO CÁO NGÀY & GEMINI AI -->
+  <div id="reportModal" class="modal-backdrop">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-head">
+        <h3>Báo cáo cuối ca</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('reportModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Ngày báo cáo</label>
+            <input type="date" id="reportDate" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Loại ca</label>
+            <select id="reportShift" class="field-select">
+              <option value="Cả ngày (Tất cả kênh)">Cả ngày (Tất cả)</option>
+              <option value="Ca ngày (8h/12h)">Ca ngày (8h/12h)</option>
+              <option value="Ca đêm (8h/12h)">Ca đêm (8h/12h)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="btn btn-secondary" onclick="generateOfflineReport()">📄 Gom Offline</button>
+          <button type="button" class="btn btn-primary" onclick="generateGeminiReport()">✨ Tổng hợp Gemini</button>
+        </div>
+
+        <div class="ai-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span style="font-size:12px;font-weight:600;color:#c7d2fe">🤖 Hỏi nhanh lịch sử log</span>
+            <span id="aiKeyBadge" class="badge badge-warn">Chưa có key</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="aiQuestionInput" class="field-input" placeholder="VD: Hôm nay biến tần nào lỗi?" onkeydown="if(event.key==='Enter') askGeminiAboutLogs()">
+            <button type="button" class="btn btn-primary" onclick="askGeminiAboutLogs()">Hỏi</button>
+          </div>
+          <div id="aiAnswerBox" class="hidden" style="font-size:12px;color:var(--text);white-space:pre-wrap;line-height:1.45"></div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+            <label class="field-label" style="margin:0">Bản nháp báo cáo</label>
+            <span id="reportStatusText" style="font-size:11px;color:var(--green)"></span>
+          </div>
+          <textarea id="reportOutput" class="field-textarea" rows="9" placeholder="Bấm 'Gom Offline' để xuất tức thì không cần mạng..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot" style="display:grid;grid-template-columns:1fr 1fr">
+        <button type="button" class="btn btn-green" onclick="copyReportText()">📋 Copy gửi Zalo</button>
+        <button type="button" class="btn btn-secondary" onclick="downloadReportFile()">⬇️ Tải .md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CÀI ĐẶT -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙️ Cài đặt & Gemini AI</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          Toàn bộ ghi chú và ảnh lưu 100% trong <b>IndexedDB</b> trên điện thoại này. API Key Gemini (nếu nhập) chỉ lưu trong <b>localStorage</b> của máy bạn.
+        </div>
+        <div>
+          <label class="field-label">Tên người báo cáo</label>
+          <input type="text" id="settingUserName" class="field-input" placeholder="VD: Kỹ thuật viên Ca ngày">
+        </div>
+        <div>
+          <label class="field-label">Gemini API Key (Tùy chọn)</label>
+          <input type="password" id="settingApiKey" class="field-input" placeholder="AIzaSy...">
+        </div>
+        <div>
+          <label class="field-label">Model Gemini</label>
+          <select id="settingModel" class="field-select">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Sâu)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Nhẹ)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('settingsModal')">Đóng</button>
+        <button type="button" class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAO LƯU -->
+  <div id="backupModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>💾 Sao lưu & Khôi phục</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45">
+          Xuất file <b>.json</b> định kỳ để cất phòng khi đổi máy hoặc xóa bộ nhớ trình duyệt.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="exportBackupJson()">⬇️ Tải xuống sao lưu (.json)</button>
+        <label class="btn btn-secondary" style="cursor:pointer;border:1px dashed rgba(255,255,255,0.2)">
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)">
+          ⬆️ Khôi phục từ file (.json)
+        </label>
+        <button type="button" class="btn btn-danger" onclick="confirmClearAllData()">🗑️ Xóa toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XÁC NHẬN -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head"><h3 id="confirmTitle">Xác nhận</h3></div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;font-size:13px;color:var(--muted);line-height:1.45"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('confirmModal')">Hủy</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger-solid">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    const DB_NAME = 'ShiftLogOfflineDB';
+    const DB_VERSION = 1;
+
+    const DEFAULT_CHANNELS = [
+      { id: 'ca-ngay', name: 'ca-ngay', desc: 'Nhật ký công việc ca ngày (8h/12h)' },
+      { id: 'ca-dem', name: 'ca-dem', desc: 'Nhật ký công việc ca đêm (8h/12h)' },
+      { id: 'loi-bien-tan', name: 'loi-bien-tan', desc: 'Ghi nhận mã lỗi biến tần, PLC, động cơ' },
+      { id: 'bao-tri-dinh-ky', name: 'bao-tri-dinh-ky', desc: 'Kiểm tra, tra mỡ, vệ sinh tủ điện' },
+      { id: 'viec-ton-dong', name: 'viec-ton-dong', desc: 'Việc cần bàn giao & theo dõi ca sau' },
+      { id: 'ghi-chu-nhanh', name: 'ghi-chu-nhanh', desc: 'Ghi chú nháp, vật tư, ý tưởng' }
+    ];
+
+    const QUICK_TAGS = [
+      'Biến tần', 'PLC', 'Động cơ', 'Cảm biến', 'Băng tải', 'Cần theo dõi', 'Đã xử lý'
+    ];
+
+    let db = null;
+    let channels = [...DEFAULT_CHANNELS];
+    let messages = [];
+    let activeChannelId = 'ca-ngay';
+    let filterDateValue = '';
+    let pendingImageDataUrl = null;
+    let pendingImageSizeKb = 0;
+
+    let settings = {
+      userName: localStorage.getItem('shiftlog_userName') || 'Kỹ thuật viên',
+      apiKey: localStorage.getItem('shiftlog_geminiKey') || '',
+      model: localStorage.getItem('shiftlog_geminiModel') || 'gemini-2.5-flash'
+    };
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Trình duyệt không hỗ trợ IndexedDB'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const database = event.target.result;
+          if (!database.objectStoreNames.contains('channels')) {
+            database.createObjectStore('channels', { keyPath: 'id' });
+          }
+          if (!database.objectStoreNames.contains('messages')) {
+            const msgStore = database.createObjectStore('messages', { keyPath: 'id' });
+            msgStore.createIndex('channelId', 'channelId', { unique: false });
+            msgStore.createIndex('dateKey', 'dateKey', { unique: false });
+          }
+        };
+        request.onsuccess = (event) => resolve(event.target.result);
+        request.onerror = (event) => reject(event.target.error);
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPut(storeName, data) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).put(data);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbDelete(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).delete(key);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbClear(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatTimeHHMM(timestamp) {
+      const dt = new Date(timestamp);
+      return `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatDateVN(dateKey) {
+      if (!dateKey) return '';
+      const [y, m, d] = dateKey.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebarOverlay');
+      if (show) {
+        sb.classList.add('open');
+        ov.classList.add('open');
+      } else {
+        sb.classList.remove('open');
+        ov.classList.remove('open');
+      }
+    }
+
+    function openModal(id) {
+      toggleSidebar(false);
+      document.getElementById(id).classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('is-open');
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const okBtn = document.getElementById('confirmOkBtn');
+      const newBtn = okBtn.cloneNode(true);
+      okBtn.parentNode.replaceChild(newBtn, okBtn);
+      newBtn.addEventListener('click', () => {
+        closeModal('confirmModal');
+        onConfirm();
+      });
+      openModal('confirmModal');
+    }
+
+    function handleImageSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.65);
+          pendingImageDataUrl = compressed;
+          pendingImageSizeKb = Math.round((compressed.length * 3) / 4 / 1024);
+          document.getElementById('imagePreviewThumb').src = compressed;
+          document.getElementById('imagePreviewSize').textContent = `~${pendingImageSizeKb} KB (đã tối ưu)`;
+          document.getElementById('imagePreviewBar').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearPendingImage() {
+      pendingImageDataUrl = null;
+      pendingImageSizeKb = 0;
+      document.getElementById('imagePreviewBar').classList.add('hidden');
+      document.getElementById('imagePreviewThumb').src = '';
+    }
+
+    function renderQuickTags() {
+      document.getElementById('quickTags').innerHTML = QUICK_TAGS.map(tag =>
+        `<button type="button" class="qtag-btn" onclick="insertTag('${tag}')">+ ${tag}</button>`
+      ).join('');
+    }
+
+    function insertTag(tag) {
+      const input = document.getElementById('messageInput');
+      const prefix = `[${tag}] `;
+      if (!input.value.includes(prefix)) input.value = prefix + input.value;
+      input.focus();
+      autoResizeTextarea(input);
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 112) + 'px';
+    }
+
+    function handleInputKeydown(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function renderChannels() {
+      document.getElementById('channelList').innerHTML = channels.map(ch => {
+        const isActive = ch.id === activeChannelId;
+        const count = messages.filter(m => m.channelId === ch.id).length;
+        return `
+          <button type="button" class="channel-btn ${isActive ? 'active' : ''}" onclick="selectChannel('${ch.id}')">
+            <span class="channel-name"><span style="opacity:.7">#</span>${escapeHtml(ch.name)}</span>
+            ${count > 0 ? `<span class="channel-badge">${count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChannel(channelId) {
+      activeChannelId = channelId;
+      const ch = channels.find(c => c.id === channelId);
+      document.getElementById('currentChannelTitle').textContent = ch ? ch.name : channelId;
+      renderChannels();
+      renderMessages();
+      toggleSidebar(false);
+    }
+
+    function renderMessages() {
+      const container = document.getElementById('messagesContainer');
+      const filtered = messages
+        .filter(m => m.channelId === activeChannelId && (!filterDateValue || m.dateKey === filterDateValue))
+        .sort((a, b) => a.createdAt - b.createdAt);
+
+      if (filtered.length === 0) {
+        const ch = channels.find(c => c.id === activeChannelId);
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-hash">#</div>
+            <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">Chào mừng tới #${escapeHtml(ch?.name || activeChannelId)}</div>
+            <div style="font-size:13px;max-width:280px;line-height:1.45">
+              ${filterDateValue ? `Không có ghi chú nào trong ngày ${formatDateVN(filterDateValue)}.` : escapeHtml(ch?.desc || 'Bắt đầu ghi chú công việc và dữ liệu sẽ tự động lưu trên điện thoại.')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let lastDateKey = '';
+      let html = '';
+      for (const msg of filtered) {
+        if (msg.dateKey !== lastDateKey) {
+          lastDateKey = msg.dateKey;
+          html += `<div class="date-divider">${formatDateVN(msg.dateKey)}</div>`;
+        }
+        const formattedText = escapeHtml(msg.text || '').replace(/\[([^\]]+)\]/g, (_, tag) => {
+          let cls = 'tag-pill';
+          if (tag.includes('theo dõi') || tag.includes('Lỗi')) cls += ' tag-warn';
+          if (tag.includes('Đã xử lý')) cls += ' tag-ok';
+          return `<span class="${cls}">${tag}</span>`;
+        });
+        html += `
+          <div class="msg-row">
+            <div class="avatar">${escapeHtml((msg.author || settings.userName || 'K').charAt(0).toUpperCase())}</div>
+            <div class="msg-body">
+              <div class="msg-head">
+                <div>
+                  <span class="msg-author">${escapeHtml(msg.author || settings.userName)}</span>
+                  <span class="msg-time">${formatTimeHHMM(msg.createdAt)}</span>
+                </div>
+                <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:13px" onclick="requestDeleteMessage('${msg.id}')" title="Xóa">🗑️</button>
+              </div>
+              ${msg.text ? `<div class="msg-text">${formattedText}</div>` : ''}
+              ${msg.image ? `<img class="msg-img" src="${msg.image}" alt="Ảnh" onclick="viewFullImage('${msg.image}')">` : ''}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function updateStats() {
+      const todayKey = getTodayDateKey();
+      document.getElementById('statTotalLogs').textContent = messages.length;
+      document.getElementById('statTodayLogs').textContent = messages.filter(m => m.dateKey === todayKey).length;
+      const hasKey = Boolean(settings.apiKey && settings.apiKey.trim());
+      const statusEl = document.getElementById('statAiStatus');
+      const badgeEl = document.getElementById('aiKeyBadge');
+      if (hasKey) {
+        statusEl.textContent = 'Sẵn sàng';
+        statusEl.className = 'stat-val stat-green';
+        badgeEl.textContent = settings.model;
+        badgeEl.className = 'badge badge-ok';
+      } else {
+        statusEl.textContent = 'Chưa gắn key';
+        statusEl.className = 'stat-val stat-yellow';
+        badgeEl.textContent = 'Chưa có key';
+        badgeEl.className = 'badge badge-warn';
+      }
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (!text && !pendingImageDataUrl) return;
+      const now = Date.now();
+      const newMsg = {
+        id: `msg_${now}_${Math.random().toString(36).slice(2, 6)}`,
+        channelId: activeChannelId,
+        author: settings.userName || 'Kỹ thuật viên',
+        text,
+        image: pendingImageDataUrl || null,
+        dateKey: getTodayDateKey(),
+        createdAt: now
+      };
+      if (db) await dbPut('messages', newMsg);
+      messages.push(newMsg);
+      input.value = '';
+      input.style.height = 'auto';
+      clearPendingImage();
+      renderMessages();
+      renderChannels();
+      updateStats();
+    }
+
+    function requestDeleteMessage(id) {
+      showConfirm('Xóa ghi chú này?', 'Hành động này sẽ xóa vĩnh viễn ghi chú khỏi điện thoại.', async () => {
+        if (db) await dbDelete('messages', id);
+        messages = messages.filter(m => m.id !== id);
+        renderMessages();
+        renderChannels();
+        updateStats();
+        showToast('Đã xóa ghi chú');
+      });
+    }
+
+    function openNewChannelModal() {
+      document.getElementById('newChannelName').value = '';
+      document.getElementById('newChannelDesc').value = '';
+      openModal('newChannelModal');
+      setTimeout(() => document.getElementById('newChannelName').focus(), 100);
+    }
+
+    async function createNewChannel() {
+      const rawName = document.getElementById('newChannelName').value.trim().toLowerCase();
+      const desc = document.getElementById('newChannelDesc').value.trim();
+      if (!rawName) return showToast('Vui lòng nhập tên kênh');
+      const slug = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+      if (!slug || channels.some(c => c.id === slug)) return showToast('Tên kênh không hợp lệ hoặc đã tồn tại');
+      const newChannel = { id: slug, name: slug, desc: desc || `Kênh nhật ký #${slug}` };
+      if (db) await dbPut('channels', newChannel);
+      channels.push(newChannel);
+      closeModal('newChannelModal');
+      selectChannel(slug);
+      showToast(`Đã tạo kênh #${slug}`);
+    }
+
+    function viewFullImage(src) {
+      document.getElementById('viewerImg').src = src;
+      openModal('imageViewerModal');
+    }
+
+    function onFilterDateChange() {
+      filterDateValue = document.getElementById('filterDate').value;
+      document.getElementById('clearDateFilterBtn').classList.toggle('hidden', !filterDateValue);
+      renderMessages();
+    }
+
+    function clearDateFilter() {
+      filterDateValue = '';
+      document.getElementById('filterDate').value = '';
+      document.getElementById('clearDateFilterBtn').classList.add('hidden');
+      renderMessages();
+    }
+
+    function openReportModal() {
+      const dateInput = document.getElementById('reportDate');
+      if (!dateInput.value) dateInput.value = filterDateValue || getTodayDateKey();
+      document.getElementById('reportStatusText').textContent = '';
+      document.getElementById('aiAnswerBox').classList.add('hidden');
+      openModal('reportModal');
+      generateOfflineReport();
+    }
+
+    function buildRawReportText(dateKey, shiftLabel) {
+      const dayLogs = messages.filter(m => m.dateKey === dateKey).sort((a, b) => a.createdAt - b.createdAt);
+      if (dayLogs.length === 0) return `Chưa có ghi chú nào trong ngày ${formatDateVN(dateKey)}.`;
+      let md = `# BÁO CÁO NHẬT KÝ CA — ${formatDateVN(dateKey)}\n- **Ca làm việc:** ${shiftLabel}\n- **Người báo cáo:** ${settings.userName}\n- **Tổng số ghi nhận:** ${dayLogs.length} mục\n\n`;
+      const pendingItems = [];
+      for (const ch of channels) {
+        const chLogs = dayLogs.filter(m => m.channelId === ch.id);
+        if (chLogs.length === 0) continue;
+        md += `## #${ch.name}\n`;
+        for (const m of chLogs) {
+          md += `- [${formatTimeHHMM(m.createdAt)}] ${m.text || '(Chỉ đính kèm ảnh)'}${m.image ? ' *(có ảnh)*' : ''}\n`;
+          if (ch.id === 'viec-ton-dong' || (m.text && m.text.toLowerCase().includes('cần theo dõi'))) {
+            pendingItems.push(`- [#${ch.name} - ${formatTimeHHMM(m.createdAt)}] ${m.text || '(Ảnh)'}`);
+          }
+        }
+        md += `\n`;
+      }
+      if (pendingItems.length > 0) md += `## ⚠️ VIỆC TỒN ĐỌNG BÀN GIAO CA SAU\n${pendingItems.join('\n')}\n`;
+      return md.trim();
+    }
+
+    function generateOfflineReport() {
+      const dateKey = document.getElementById('reportDate').value || getTodayDateKey();
+      const shiftLabel = document.getElementById('reportShift').value;
+      document.getElementById('reportOutput').value = buildRawReportText(dateKey, shiftLabel);
+      document.getElementById('reportStatusText').textContent = 'Đã gom Offline 100%';
+    }
+
+    async function callGeminiApi(promptText) {
+      const apiKey = (settings.apiKey || '').trim();
+      if (!apiKey) throw new Error('Chưa nhập Gemini API Key trong Cài đặt (⚙️).');
+      const model = settings.model || 'gemini-2.5-flash';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+      });
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `Lỗi Gemini API (HTTP ${response.status})`);
+      }
+      const data = await response.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Gemini không trả về nội dung.');
+      return text;
+    }
+
+    async function generateGeminiReport() {
+      const dateKey = document.getElementById('reportDate').value || getTodayDateKey();
+      const shiftLabel = document.getElementById('reportShift').value;
+      const rawLog = buildRawReportText(dateKey, shiftLabel);
+      const statusEl = document.getElementById('reportStatusText');
+      if (!settings.apiKey.trim()) {
+        showToast('Chưa gắn Gemini API Key — hãy mở ⚙️ Cài đặt');
+        document.getElementById('reportOutput').value = rawLog;
+        statusEl.textContent = 'Chưa có key → dùng Offline';
+        return;
+      }
+      statusEl.textContent = 'Đang gọi Gemini AI...';
+      try {
+        const prompt = `Viết lại nhật ký ca dưới đây thành báo cáo bàn giao ca mạch lạc bằng tiếng Việt (Markdown). Không bịa thêm dữ kiện.\n\n${rawLog}`;
+        document.getElementById('reportOutput').value = await callGeminiApi(prompt);
+        statusEl.textContent = `Đã tổng hợp bằng ${settings.model}`;
+        showToast('Gemini đã viết xong báo cáo!');
+      } catch (err) {
+        statusEl.textContent = 'Lỗi gọi AI';
+        showToast(err.message);
+      }
+    }
+
+    async function askGeminiAboutLogs() {
+      const question = document.getElementById('aiQuestionInput').value.trim();
+      const answerBox = document.getElementById('aiAnswerBox');
+      if (!question) return;
+      if (!settings.apiKey.trim()) {
+        answerBox.textContent = '⚠️ Bạn chưa nhập Gemini API Key. Mở ⚙️ Cài đặt để dán key.';
+        answerBox.classList.remove('hidden');
+        return;
+      }
+      const dateKey = document.getElementById('reportDate').value || getTodayDateKey();
+      const rawLog = buildRawReportText(dateKey, 'Tất cả kênh');
+      answerBox.textContent = 'Đang phân tích...';
+      answerBox.classList.remove('hidden');
+      try {
+        answerBox.textContent = await callGeminiApi(`Dựa CHỈ trên nhật ký sau (${formatDateVN(dateKey)}), trả lời ngắn gọn: "${question}"\n\n${rawLog}`);
+      } catch (err) {
+        answerBox.textContent = `❌ ${err.message}`;
+      }
+    }
+
+    function copyReportText() {
+      const el = document.getElementById('reportOutput');
+      if (!el.value.trim()) return showToast('Chưa có nội dung để copy');
+      el.select();
+      document.execCommand('copy');
+      showToast('Đã copy báo cáo! Dán ngay vào Zalo');
+    }
+
+    function downloadReportFile() {
+      const content = document.getElementById('reportOutput').value;
+      if (!content.trim()) return showToast('Chưa có nội dung báo cáo');
+      const dateKey = document.getElementById('reportDate').value || getTodayDateKey();
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ShiftLog-${dateKey}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file báo cáo .md');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settingUserName').value = settings.userName;
+      document.getElementById('settingApiKey').value = settings.apiKey;
+      document.getElementById('settingModel').value = settings.model;
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      settings.userName = document.getElementById('settingUserName').value.trim() || 'Kỹ thuật viên';
+      settings.apiKey = document.getElementById('settingApiKey').value.trim();
+      settings.model = document.getElementById('settingModel').value;
+      localStorage.setItem('shiftlog_userName', settings.userName);
+      localStorage.setItem('shiftlog_geminiKey', settings.apiKey);
+      localStorage.setItem('shiftlog_geminiModel', settings.model);
+      updateStats();
+      closeModal('settingsModal');
+      showToast('Đã lưu cài đặt trên máy');
+    }
+
+    function openBackupModal() { openModal('backupModal'); }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify({ app: 'ShiftLog Offline', exportedAt: new Date().toISOString(), channels, messages }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ShiftLog-Backup-${getTodayDateKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file sao lưu .json');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.channels) || !Array.isArray(data.messages)) throw new Error('File không đúng định dạng.');
+          if (db) {
+            for (const ch of data.channels) await dbPut('channels', ch);
+            for (const m of data.messages) await dbPut('messages', m);
+            channels = await dbGetAll('channels');
+            messages = await dbGetAll('messages');
+          } else {
+            channels = data.channels;
+            messages = data.messages;
+          }
+          renderChannels();
+          renderMessages();
+          updateStats();
+          closeModal('backupModal');
+          showToast(`Đã khôi phục ${messages.length} ghi chú!`);
+        } catch (err) {
+          showToast(`Lỗi khôi phục: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmClearAllData() {
+      showConfirm('Xóa toàn bộ dữ liệu?', 'Tất cả kênh tùy chỉnh, ghi chú và ảnh sẽ bị xóa sạch.', async () => {
+        if (db) {
+          await dbClear('messages');
+          await dbClear('channels');
+          for (const ch of DEFAULT_CHANNELS) await dbPut('channels', ch);
+          channels = await dbGetAll('channels');
+        } else {
+          channels = [...DEFAULT_CHANNELS];
+        }
+        messages = [];
+        activeChannelId = 'ca-ngay';
+        renderChannels();
+        renderMessages();
+        updateStats();
+        closeModal('backupModal');
+        showToast('Đã đặt lại dữ liệu sạch');
+      });
+    }
+
+    async function initApp() {
+      renderQuickTags();
+      try {
+        db = await openDatabase();
+        const storedChannels = await dbGetAll('channels');
+        if (storedChannels.length === 0) {
+          for (const ch of DEFAULT_CHANNELS) await dbPut('channels', ch);
+          channels = [...DEFAULT_CHANNELS];
+        } else {
+          channels = storedChannels;
+        }
+        messages = await dbGetAll('messages');
+      } catch (err) {
+        showToast('Tạm chạy bộ nhớ phiên (IndexedDB bị chặn)');
+        channels = [...DEFAULT_CHANNELS];
+      }
+      document.getElementById('currentChannelTitle').textContent = activeChannelId;
+      renderChannels();
+      renderMessages();
+      updateStats();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => console.error('SW lỗi:', err));
+      });
+    }
+  </script>
+</body>
+</html>
