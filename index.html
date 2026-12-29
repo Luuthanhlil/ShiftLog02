@@ -53,7 +53,6 @@
 
     .hidden { display: none !important; }
 
-    /* Bố cục chính */
     .app-shell {
       display: flex;
       width: 100%;
@@ -109,12 +108,7 @@
       border-bottom: 1px solid var(--darker);
       flex-shrink: 0;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 34px;
       height: 34px;
@@ -128,28 +122,9 @@
       font-size: 16px;
       flex-shrink: 0;
     }
-    .brand-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: #fff;
-      margin: 0;
-      line-height: 1.2;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--green);
-      margin: 2px 0 0;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .dot-green {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      display: inline-block;
-    }
+    .brand-title { font-weight: 700; font-size: 14px; color: #fff; margin: 0; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--green); margin: 2px 0 0; display: flex; align-items: center; gap: 5px; }
+    .dot-green { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
 
     .sb-body {
       flex: 1;
@@ -170,11 +145,7 @@
       letter-spacing: 0.05em;
       color: var(--muted);
     }
-    .channel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .channel-list { display: flex; flex-direction: column; gap: 2px; }
     .channel-btn {
       width: 100%;
       border: none;
@@ -190,32 +161,10 @@
       text-align: left;
     }
     .channel-btn:hover { background: rgba(63, 65, 71, 0.65); color: var(--text); }
-    .channel-btn.active {
-      background: var(--hover);
-      color: #fff;
-      font-weight: 600;
-    }
-    .channel-name {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .channel-badge {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 99px;
-      background: var(--darker);
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .channel-btn.active .channel-badge {
-      background: var(--accent);
-      color: #fff;
-    }
+    .channel-btn.active { background: var(--hover); color: #fff; font-weight: 600; }
+    .channel-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .channel-badge { font-size: 10px; padding: 2px 6px; border-radius: 99px; background: var(--darker); color: var(--muted); flex-shrink: 0; }
+    .channel-btn.active .channel-badge { background: var(--accent); color: #fff; }
 
     .stats-box {
       margin: 0 4px;
@@ -228,11 +177,7 @@
       flex-direction: column;
       gap: 6px;
     }
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-    }
+    .stat-row { display: flex; justify-content: space-between; color: var(--muted); }
     .stat-val { font-weight: 600; color: #fff; }
     .stat-green { color: var(--green); }
     .stat-yellow { color: var(--yellow); }
@@ -246,21 +191,10 @@
       gap: 8px;
       flex-shrink: 0;
     }
-    .sb-footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .sb-footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* Khu vực chat chính */
-    .main-area {
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-    }
+    /* Khu vực chính */
+    .main-area { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; background: var(--bg); }
     .top-bar {
       height: 56px;
       padding: 0 10px;
@@ -273,27 +207,9 @@
       flex-shrink: 0;
       z-index: 10;
     }
-    .top-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .top-title {
-      font-weight: 700;
-      font-size: 15px;
-      color: #fff;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .top-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .top-title { font-weight: 700; font-size: 15px; color: #fff; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
     .icon-btn {
       border: none;
@@ -309,14 +225,8 @@
       font-size: 18px;
       flex-shrink: 0;
     }
-    .icon-btn:hover, .icon-btn:active {
-      background: var(--hover);
-      color: #fff;
-    }
-    .icon-btn-accent {
-      background: rgba(88, 101, 242, 0.22);
-      color: #c7d2fe;
-    }
+    .icon-btn:hover, .icon-btn:active { background: var(--hover); color: #fff; }
+    .icon-btn-accent { background: rgba(88, 101, 242, 0.22); color: #c7d2fe; }
 
     .date-input {
       background: var(--darker);
@@ -329,6 +239,50 @@
       outline: none;
     }
 
+    /* Thanh thẻ máy theo từng kênh */
+    .machine-bar {
+      padding: 8px 10px;
+      background: rgba(30, 31, 34, 0.65);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .machine-bar::-webkit-scrollbar { display: none; }
+    .machine-chip {
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .machine-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .machine-add-chip {
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: #c7d2fe;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Danh sách log */
     #messagesContainer {
       flex: 1;
       min-height: 0;
@@ -367,21 +321,9 @@
       font-weight: 600;
       color: var(--muted);
     }
-    .date-divider::before, .date-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .date-divider::before, .date-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    .msg-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px;
-      border-radius: 12px;
-    }
-    .msg-row:hover { background: rgba(43, 45, 49, 0.55); }
+    .msg-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(43, 45, 49, 0.45); border: 1px solid var(--border); margin-bottom: 8px; }
     .avatar {
       width: 34px;
       height: 34px;
@@ -396,134 +338,115 @@
       flex-shrink: 0;
     }
     .msg-body { flex: 1; min-width: 0; }
-    .msg-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .msg-author {
-      font-size: 14px;
-      font-weight: 600;
-      color: #fff;
-    }
-    .msg-time {
-      font-size: 11px;
-      color: var(--muted);
-      margin-left: 6px;
-    }
-    .msg-text {
-      margin-top: 4px;
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .msg-img {
-      margin-top: 8px;
-      max-height: 220px;
-      max-width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: block;
-    }
-    .tag-pill {
+    .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .msg-author { font-size: 14px; font-weight: 700; color: #fff; }
+    .msg-time { font-size: 11px; color: var(--muted); margin-left: 6px; }
+    .machine-tag {
       display: inline-block;
-      padding: 1px 6px;
-      margin-right: 4px;
-      border-radius: 5px;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 99px;
       font-size: 11px;
       font-weight: 600;
       background: rgba(88, 101, 242, 0.25);
       color: #c7d2fe;
     }
-    .tag-warn { background: rgba(240, 178, 50, 0.22); color: #fcd34d; }
-    .tag-ok { background: rgba(35, 165, 90, 0.22); color: #86efac; }
+    .log-fields {
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .log-key { color: var(--muted); font-weight: 600; }
+    .msg-img { margin-top: 8px; max-height: 220px; max-width: 100%; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; display: block; }
 
-    /* Thanh nhập liệu dưới đáy */
+    /* Khu vực nhập liệu sổ ra theo thẻ máy */
     .bottom-bar {
       padding: 8px 10px calc(12px + env(safe-area-inset-bottom));
       background: var(--bg);
       border-top: 1px solid var(--border);
       flex-shrink: 0;
       z-index: 10;
+      max-height: 62dvh;
+      overflow-y: auto;
     }
-    .quick-tags {
+    .drawer-card {
+      background: var(--darker);
+      border: 1px solid rgba(88, 101, 242, 0.4);
+      border-radius: 14px;
+      padding: 10px;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
     }
-    .quick-tags::-webkit-scrollbar { display: none; }
-    .qtag-btn {
-      border: 1px solid var(--border);
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .form-full { grid-column: 1 / -1; }
+    .mini-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .mini-input, .mini-textarea {
+      width: 100%;
       background: var(--input);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 13px;
+      outline: none;
     }
-    .qtag-btn:active { background: var(--accent); color: #fff; }
+    .mini-input:focus, .mini-textarea:focus { border-color: var(--accent); }
+    .mini-textarea { resize: vertical; min-height: 52px; }
 
     .preview-bar {
-      margin-bottom: 8px;
-      padding: 8px;
-      border-radius: 12px;
-      background: var(--darker);
+      padding: 7px;
+      border-radius: 10px;
+      background: var(--sidebar);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .preview-left {
+    .preview-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .preview-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+
+    .drawer-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      min-width: 0;
     }
-    .preview-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    .composer {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
-    }
-    .composer textarea {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-size: 14px;
-      line-height: 1.35;
-      padding: 8px 4px;
-      max-height: 112px;
-      resize: none;
-      outline: none;
-    }
-    .composer textarea::placeholder { color: var(--muted); }
 
     /* Nút bấm dùng chung */
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -539,13 +462,6 @@
     .btn-green { background: var(--green); color: #fff; }
     .btn-danger { background: rgba(218, 55, 60, 0.2); color: #fca5a5; }
     .btn-danger-solid { background: var(--red); color: #fff; }
-    .btn-send {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      padding: 0;
-      flex-shrink: 0;
-    }
 
     /* Modal */
     .modal-backdrop {
@@ -573,7 +489,7 @@
       flex-direction: column;
     }
     .modal-card-lg { max-width: 640px; }
-    .modal-card-sm { max-width: 320px; }
+    .modal-card-sm { max-width: 340px; }
     .modal-head {
       padding: 14px 16px;
       border-bottom: 1px solid var(--darker);
@@ -583,13 +499,7 @@
       flex-shrink: 0;
     }
     .modal-head h3 { margin: 0; font-size: 15px; color: #fff; }
-    .modal-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .modal-foot {
       padding: 10px 14px;
       background: rgba(30, 31, 34, 0.75);
@@ -599,14 +509,7 @@
       gap: 8px;
       flex-shrink: 0;
     }
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    .field-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
     .field-input, .field-select, .field-textarea {
       width: 100%;
       background: var(--darker);
@@ -617,44 +520,14 @@
       font-size: 13px;
       outline: none;
     }
-    .field-textarea {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      line-height: 1.45;
-      resize: vertical;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .info-box {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(35, 165, 90, 0.12);
-      border: 1px solid rgba(35, 165, 90, 0.3);
-      font-size: 12px;
-      color: #bbf7d0;
-      line-height: 1.4;
-    }
-    .ai-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(30, 31, 34, 0.8);
-      border: 1px solid rgba(88, 101, 242, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-weight: 600;
-    }
+    .field-textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.45; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .info-box { padding: 10px 12px; border-radius: 10px; background: rgba(35, 165, 90, 0.12); border: 1px solid rgba(35, 165, 90, 0.3); font-size: 12px; color: #bbf7d0; line-height: 1.4; }
+    .ai-box { padding: 12px; border-radius: 12px; background: rgba(30, 31, 34, 0.8); border: 1px solid rgba(88, 101, 242, 0.35); display: flex; flex-direction: column; gap: 8px; }
+    .badge { font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
     .badge-warn { background: rgba(240, 178, 50, 0.2); color: var(--yellow); }
     .badge-ok { background: rgba(35, 165, 90, 0.2); color: var(--green); }
 
-    /* Toast */
     #toast {
       position: fixed;
       top: 66px;
@@ -670,21 +543,14 @@
       font-weight: 500;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
-
-    #viewerImg {
-      max-width: 100%;
-      max-height: 86vh;
-      border-radius: 12px;
-      object-fit: contain;
-    }
+    #viewerImg { max-width: 100%; max-height: 86vh; border-radius: 12px; object-fit: contain; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Lớp phủ nền tối trên mobile -->
     <div id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 
-    <!-- SIDEBAR / DRAWER KÊNH -->
+    <!-- SIDEBAR -->
     <aside id="sidebar">
       <div class="sb-header">
         <div class="brand">
@@ -728,7 +594,7 @@
         <div class="top-left">
           <button type="button" class="icon-btn mobile-only" onclick="toggleSidebar(true)" aria-label="Mở menu">☰</button>
           <span style="color:var(--muted);font-size:20px;font-weight:500">#</span>
-          <h2 id="currentChannelTitle" class="top-title">ca-ngay</h2>
+          <h2 id="currentChannelTitle" class="top-title">bao-tri</h2>
         </div>
 
         <div class="top-right">
@@ -739,29 +605,68 @@
         </div>
       </header>
 
+      <!-- THANH THẺ MÁY THEO TỪNG KÊNH -->
+      <div id="machineBar" class="machine-bar"></div>
+
+      <!-- DANH SÁCH LOG -->
       <div id="messagesContainer"></div>
 
-      <footer class="bottom-bar">
-        <div id="quickTags" class="quick-tags"></div>
+      <!-- FORM SỔ RA KHI BẤM VÀO THẺ MÁY -->
+      <footer id="machineFormDrawer" class="bottom-bar hidden">
+        <div class="drawer-card">
+          <div class="drawer-head">
+            <div class="drawer-title">
+              <span>🛠️</span>
+              <span id="drawerMachineTitle">Thẻ máy</span>
+            </div>
+            <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:13px" onclick="closeMachineDrawer()" title="Thu gọn">✕</button>
+          </div>
 
-        <div id="imagePreviewBar" class="preview-bar hidden">
-          <div class="preview-left">
-            <img id="imagePreviewThumb" class="preview-thumb" src="" alt="Preview">
+          <div class="form-grid">
             <div>
-              <div style="font-size:12px;color:#fff;font-weight:600">Ảnh đã nén sẵn sàng</div>
-              <div id="imagePreviewSize" style="font-size:11px;color:var(--muted)">~0 KB</div>
+              <label class="mini-label">Ngày</label>
+              <input type="date" id="fDate" class="mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Mã máy</label>
+              <input type="text" id="fMachineCode" class="mini-input" placeholder="VD: MC-01">
+            </div>
+            <div class="form-full">
+              <label class="mini-label">Lỗi</label>
+              <input type="text" id="fError" class="mini-input" placeholder="VD: Quá nhiệt, mất pha, báo lỗi biến tần...">
+            </div>
+            <div class="form-full">
+              <label class="mini-label">Nguyên nhân</label>
+              <input type="text" id="fCause" class="mini-input" placeholder="VD: Kẹt quạt tản nhiệt, lỏng đầu cos...">
+            </div>
+            <div class="form-full">
+              <label class="mini-label">Xử lý</label>
+              <textarea id="fAction" class="mini-textarea" placeholder="VD: Vệ sinh, siết lại cos, reset và chạy thử..."></textarea>
+            </div>
+            <div class="form-full">
+              <label class="mini-label">Vật tư thay thế (nếu có)</label>
+              <input type="text" id="fPart" class="mini-input" placeholder="VD: 1 contactor 24V, 2m dây 2.5...">
             </div>
           </div>
-          <button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:12px" onclick="clearPendingImage()">Bỏ ảnh</button>
-        </div>
 
-        <div class="composer">
-          <label class="icon-btn" style="cursor:pointer" title="Chụp hoặc chọn ảnh">
-            <input type="file" id="imageInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
-            📷
-          </label>
-          <textarea id="messageInput" rows="1" placeholder="Ghi nhanh sự cố, việc đã làm..." oninput="autoResizeTextarea(this)" onkeydown="handleInputKeydown(event)"></textarea>
-          <button type="button" id="sendBtn" class="btn btn-primary btn-send" onclick="sendMessage()" aria-label="Gửi">➤</button>
+          <div id="imagePreviewBar" class="preview-bar hidden">
+            <div class="preview-left">
+              <img id="imagePreviewThumb" class="preview-thumb" src="" alt="Preview">
+              <div>
+                <div style="font-size:12px;color:#fff;font-weight:600">Ảnh đã nén sẵn sàng</div>
+                <div id="imagePreviewSize" style="font-size:11px;color:var(--muted)">~0 KB</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:12px" onclick="clearPendingImage()">Bỏ ảnh</button>
+          </div>
+
+          <div class="drawer-actions">
+            <label class="btn btn-secondary" style="cursor:pointer;flex-shrink:0" title="Chụp hoặc chọn ảnh">
+              <input type="file" id="imageInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
+              📷 Ảnh
+            </label>
+            <button type="button" class="btn btn-primary" style="flex:1" onclick="saveMachineLog()">Lưu vào kênh</button>
+          </div>
         </div>
       </footer>
     </main>
@@ -777,11 +682,11 @@
       <div class="modal-body">
         <div>
           <label class="field-label">Tên kênh (không dấu, viết liền)</label>
-          <input type="text" id="newChannelName" class="field-input" placeholder="vi-du: day-chuyen-2">
+          <input type="text" id="newChannelName" class="field-input" placeholder="vi-du: kiem-tra-tu-dien">
         </div>
         <div>
           <label class="field-label">Mô tả ngắn (tùy chọn)</label>
-          <input type="text" id="newChannelDesc" class="field-input" placeholder="Ghi chú thiết bị dây chuyền 2">
+          <input type="text" id="newChannelDesc" class="field-input" placeholder="Ghi chú công việc của kênh">
         </div>
       </div>
       <div class="modal-foot">
@@ -791,12 +696,36 @@
     </div>
   </div>
 
-  <!-- MODAL: XEM ẢNH PHÓNG TO -->
+  <!-- MODAL: TẠO THẺ MÁY MỚI -->
+  <div id="newMachineModal" class="modal-backdrop">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h3>Thêm thẻ máy vào kênh</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('newMachineModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label">Tên thẻ máy</label>
+          <input type="text" id="newMachineName" class="field-input" placeholder="VD: Máy chiên, Máy hấp...">
+        </div>
+        <div>
+          <label class="field-label">Mã máy mặc định (tùy chọn)</label>
+          <input type="text" id="newMachineCode" class="field-input" placeholder="VD: MC-01">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('newMachineModal')">Hủy</button>
+        <button type="button" class="btn btn-primary" onclick="createNewMachine()">Thêm thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM ẢNH -->
   <div id="imageViewerModal" class="modal-backdrop" onclick="closeModal('imageViewerModal')">
     <img id="viewerImg" src="" alt="Ảnh phóng to" onclick="event.stopPropagation()">
   </div>
 
-  <!-- MODAL: XUẤT BÁO CÁO NGÀY & GEMINI AI -->
+  <!-- MODAL: BÁO CÁO -->
   <div id="reportModal" class="modal-backdrop">
     <div class="modal-card modal-card-lg">
       <div class="modal-head">
@@ -830,7 +759,7 @@
             <span id="aiKeyBadge" class="badge badge-warn">Chưa có key</span>
           </div>
           <div style="display:flex;gap:6px">
-            <input type="text" id="aiQuestionInput" class="field-input" placeholder="VD: Hôm nay biến tần nào lỗi?" onkeydown="if(event.key==='Enter') askGeminiAboutLogs()">
+            <input type="text" id="aiQuestionInput" class="field-input" placeholder="VD: Máy chiên hôm nay lỗi gì?" onkeydown="if(event.key==='Enter') askGeminiAboutLogs()">
             <button type="button" class="btn btn-primary" onclick="askGeminiAboutLogs()">Hỏi</button>
           </div>
           <div id="aiAnswerBox" class="hidden" style="font-size:12px;color:var(--text);white-space:pre-wrap;line-height:1.45"></div>
@@ -841,7 +770,7 @@
             <label class="field-label" style="margin:0">Bản nháp báo cáo</label>
             <span id="reportStatusText" style="font-size:11px;color:var(--green)"></span>
           </div>
-          <textarea id="reportOutput" class="field-textarea" rows="9" placeholder="Bấm 'Gom Offline' để xuất tức thì không cần mạng..."></textarea>
+          <textarea id="reportOutput" class="field-textarea" rows="9"></textarea>
         </div>
       </div>
       <div class="modal-foot" style="display:grid;grid-template-columns:1fr 1fr">
@@ -860,11 +789,11 @@
       </div>
       <div class="modal-body">
         <div class="info-box">
-          Toàn bộ ghi chú và ảnh lưu 100% trong <b>IndexedDB</b> trên điện thoại này. API Key Gemini (nếu nhập) chỉ lưu trong <b>localStorage</b> của máy bạn.
+          Dữ liệu kênh, thẻ máy, ghi chú và ảnh lưu 100% trong <b>IndexedDB</b> trên điện thoại.
         </div>
         <div>
           <label class="field-label">Tên người báo cáo</label>
-          <input type="text" id="settingUserName" class="field-input" placeholder="VD: Kỹ thuật viên Ca ngày">
+          <input type="text" id="settingUserName" class="field-input">
         </div>
         <div>
           <label class="field-label">Gemini API Key (Tùy chọn)</label>
@@ -894,9 +823,6 @@
         <button type="button" class="icon-btn" onclick="closeModal('backupModal')">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45">
-          Xuất file <b>.json</b> định kỳ để cất phòng khi đổi máy hoặc xóa bộ nhớ trình duyệt.
-        </p>
         <button type="button" class="btn btn-primary" onclick="exportBackupJson()">⬇️ Tải xuống sao lưu (.json)</button>
         <label class="btn btn-secondary" style="cursor:pointer;border:1px dashed rgba(255,255,255,0.2)">
           <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)">
@@ -911,9 +837,7 @@
   <div id="confirmModal" class="modal-backdrop">
     <div class="modal-card modal-card-sm">
       <div class="modal-head"><h3 id="confirmTitle">Xác nhận</h3></div>
-      <div class="modal-body">
-        <p id="confirmMessage" style="margin:0;font-size:13px;color:var(--muted);line-height:1.45"></p>
-      </div>
+      <div class="modal-body"><p id="confirmMessage" style="margin:0;font-size:13px;color:var(--muted);line-height:1.45"></p></div>
       <div class="modal-foot">
         <button type="button" class="btn btn-secondary" onclick="closeModal('confirmModal')">Hủy</button>
         <button type="button" id="confirmOkBtn" class="btn btn-danger-solid">Xác nhận</button>
@@ -925,25 +849,27 @@
 
   <script>
     const DB_NAME = 'ShiftLogOfflineDB';
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
 
     const DEFAULT_CHANNELS = [
-      { id: 'ca-ngay', name: 'ca-ngay', desc: 'Nhật ký công việc ca ngày (8h/12h)' },
-      { id: 'ca-dem', name: 'ca-dem', desc: 'Nhật ký công việc ca đêm (8h/12h)' },
-      { id: 'loi-bien-tan', name: 'loi-bien-tan', desc: 'Ghi nhận mã lỗi biến tần, PLC, động cơ' },
-      { id: 'bao-tri-dinh-ky', name: 'bao-tri-dinh-ky', desc: 'Kiểm tra, tra mỡ, vệ sinh tủ điện' },
-      { id: 'viec-ton-dong', name: 'viec-ton-dong', desc: 'Việc cần bàn giao & theo dõi ca sau' },
-      { id: 'ghi-chu-nhanh', name: 'ghi-chu-nhanh', desc: 'Ghi chú nháp, vật tư, ý tưởng' }
+      { id: 'bao-tri', name: 'bao-tri', desc: 'Nhật ký bảo trì & xử lý sự cố thiết bị' },
+      { id: 'bao-duong', name: 'bao-duong', desc: 'Nhật ký bảo dưỡng định kỳ theo máy' },
+      { id: 'su-co-nhanh', name: 'su-co-nhanh', desc: 'Ghi nhanh sự cố phát sinh trong ca' }
     ];
 
-    const QUICK_TAGS = [
-      'Biến tần', 'PLC', 'Động cơ', 'Cảm biến', 'Băng tải', 'Cần theo dõi', 'Đã xử lý'
+    const DEFAULT_MACHINES = [
+      { id: 'may-chien', name: 'Máy chiên', code: 'MC-01' },
+      { id: 'may-hap', name: 'Máy hấp', code: 'MH-01' },
+      { id: 'bang-tai', name: 'Băng tải', code: 'BT-01' },
+      { id: 'tu-dien', name: 'Tủ điện', code: 'TD-01' }
     ];
 
     let db = null;
     let channels = [...DEFAULT_CHANNELS];
+    let machinesByChannel = {};
     let messages = [];
-    let activeChannelId = 'ca-ngay';
+    let activeChannelId = 'bao-tri';
+    let activeMachineId = null;
     let filterDateValue = '';
     let pendingImageDataUrl = null;
     let pendingImageSizeKb = 0;
@@ -956,15 +882,16 @@
 
     function openDatabase() {
       return new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) {
-          reject(new Error('Trình duyệt không hỗ trợ IndexedDB'));
-          return;
-        }
+        if (!('indexedDB' in window)) return reject(new Error('Không hỗ trợ IndexedDB'));
         const request = indexedDB.open(DB_NAME, DB_VERSION);
         request.onupgradeneeded = (event) => {
           const database = event.target.result;
           if (!database.objectStoreNames.contains('channels')) {
             database.createObjectStore('channels', { keyPath: 'id' });
+          }
+          if (!database.objectStoreNames.contains('machines')) {
+            const mStore = database.createObjectStore('machines', { keyPath: 'key' });
+            mStore.createIndex('channelId', 'channelId', { unique: false });
           }
           if (!database.objectStoreNames.contains('messages')) {
             const msgStore = database.createObjectStore('messages', { keyPath: 'id' });
@@ -972,8 +899,8 @@
             msgStore.createIndex('dateKey', 'dateKey', { unique: false });
           }
         };
-        request.onsuccess = (event) => resolve(event.target.result);
-        request.onerror = (event) => reject(event.target.error);
+        request.onsuccess = (e) => resolve(e.target.result);
+        request.onerror = (e) => reject(e.target.error);
       });
     }
 
@@ -1031,7 +958,7 @@
 
     function escapeHtml(text) {
       const div = document.createElement('div');
-      div.textContent = text;
+      div.textContent = text || '';
       return div.innerHTML;
     }
 
@@ -1047,13 +974,8 @@
     function toggleSidebar(show) {
       const sb = document.getElementById('sidebar');
       const ov = document.getElementById('sidebarOverlay');
-      if (show) {
-        sb.classList.add('open');
-        ov.classList.add('open');
-      } else {
-        sb.classList.remove('open');
-        ov.classList.remove('open');
-      }
+      sb.classList.toggle('open', Boolean(show));
+      ov.classList.toggle('open', Boolean(show));
     }
 
     function openModal(id) {
@@ -1078,73 +1000,17 @@
       openModal('confirmModal');
     }
 
-    function handleImageSelected(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 1024;
-          let width = img.width;
-          let height = img.height;
-          if (width > maxDim || height > maxDim) {
-            if (width > height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-          const compressed = canvas.toDataURL('image/jpeg', 0.65);
-          pendingImageDataUrl = compressed;
-          pendingImageSizeKb = Math.round((compressed.length * 3) / 4 / 1024);
-          document.getElementById('imagePreviewThumb').src = compressed;
-          document.getElementById('imagePreviewSize').textContent = `~${pendingImageSizeKb} KB (đã tối ưu)`;
-          document.getElementById('imagePreviewBar').classList.remove('hidden');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function clearPendingImage() {
-      pendingImageDataUrl = null;
-      pendingImageSizeKb = 0;
-      document.getElementById('imagePreviewBar').classList.add('hidden');
-      document.getElementById('imagePreviewThumb').src = '';
-    }
-
-    function renderQuickTags() {
-      document.getElementById('quickTags').innerHTML = QUICK_TAGS.map(tag =>
-        `<button type="button" class="qtag-btn" onclick="insertTag('${tag}')">+ ${tag}</button>`
-      ).join('');
-    }
-
-    function insertTag(tag) {
-      const input = document.getElementById('messageInput');
-      const prefix = `[${tag}] `;
-      if (!input.value.includes(prefix)) input.value = prefix + input.value;
-      input.focus();
-      autoResizeTextarea(input);
-    }
-
-    function autoResizeTextarea(el) {
-      el.style.height = 'auto';
-      el.style.height = Math.min(el.scrollHeight, 112) + 'px';
-    }
-
-    function handleInputKeydown(event) {
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault();
-        sendMessage();
+    function ensureChannelMachines(channelId) {
+      if (!machinesByChannel[channelId]) {
+        machinesByChannel[channelId] = DEFAULT_MACHINES.map(m => ({
+          key: `${channelId}__${m.id}`,
+          channelId,
+          id: m.id,
+          name: m.name,
+          code: m.code
+        }));
       }
+      return machinesByChannel[channelId];
     }
 
     function renderChannels() {
@@ -1162,17 +1028,174 @@
 
     function selectChannel(channelId) {
       activeChannelId = channelId;
+      activeMachineId = null;
       const ch = channels.find(c => c.id === channelId);
       document.getElementById('currentChannelTitle').textContent = ch ? ch.name : channelId;
+      closeMachineDrawer();
       renderChannels();
+      renderMachinesBar();
       renderMessages();
       toggleSidebar(false);
+    }
+
+    function renderMachinesBar() {
+      const list = ensureChannelMachines(activeChannelId);
+      const chips = list.map(m => {
+        const active = m.id === activeMachineId ? 'active' : '';
+        return `<button type="button" class="machine-chip ${active}" onclick="openMachineCard('${m.id}')">${escapeHtml(m.name)}</button>`;
+      }).join('');
+      document.getElementById('machineBar').innerHTML =
+        `${chips}<button type="button" class="machine-add-chip" onclick="openNewMachineModal()">+ Thẻ máy</button>`;
+    }
+
+    function openMachineCard(machineId) {
+      activeMachineId = machineId;
+      const list = ensureChannelMachines(activeChannelId);
+      const machine = list.find(m => m.id === machineId);
+      if (!machine) return;
+
+      renderMachinesBar();
+      document.getElementById('drawerMachineTitle').textContent = `${machine.name}`;
+      document.getElementById('fDate').value = filterDateValue || getTodayDateKey();
+      document.getElementById('fMachineCode').value = machine.code || '';
+      document.getElementById('fError').value = '';
+      document.getElementById('fCause').value = '';
+      document.getElementById('fAction').value = '';
+      document.getElementById('fPart').value = '';
+      clearPendingImage();
+
+      document.getElementById('machineFormDrawer').classList.remove('hidden');
+      renderMessages();
+      setTimeout(() => document.getElementById('fError').focus(), 80);
+    }
+
+    function closeMachineDrawer() {
+      document.getElementById('machineFormDrawer').classList.add('hidden');
+      activeMachineId = null;
+      renderMachinesBar();
+    }
+
+    function openNewMachineModal() {
+      document.getElementById('newMachineName').value = '';
+      document.getElementById('newMachineCode').value = '';
+      openModal('newMachineModal');
+      setTimeout(() => document.getElementById('newMachineName').focus(), 100);
+    }
+
+    async function createNewMachine() {
+      const rawName = document.getElementById('newMachineName').value.trim();
+      const code = document.getElementById('newMachineCode').value.trim().toUpperCase();
+      if (!rawName) return showToast('Vui lòng nhập tên thẻ máy');
+
+      const slug = rawName
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '') || `may-${Date.now()}`;
+
+      const list = ensureChannelMachines(activeChannelId);
+      const item = {
+        key: `${activeChannelId}__${slug}_${Date.now().toString(36).slice(-3)}`,
+        channelId: activeChannelId,
+        id: `${slug}_${Date.now().toString(36).slice(-3)}`,
+        name: rawName,
+        code
+      };
+      list.push(item);
+      if (db) await dbPut('machines', item);
+      closeModal('newMachineModal');
+      openMachineCard(item.id);
+      showToast(`Đã thêm thẻ ${rawName}`);
+    }
+
+    function handleImageSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let width = img.width, height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+            else { width = Math.round((width * maxDim) / height); height = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.65);
+          pendingImageDataUrl = compressed;
+          pendingImageSizeKb = Math.round((compressed.length * 3) / 4 / 1024);
+          document.getElementById('imagePreviewThumb').src = compressed;
+          document.getElementById('imagePreviewSize').textContent = `~${pendingImageSizeKb} KB (đã nén)`;
+          document.getElementById('imagePreviewBar').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearPendingImage() {
+      pendingImageDataUrl = null;
+      pendingImageSizeKb = 0;
+      document.getElementById('imagePreviewBar').classList.add('hidden');
+      document.getElementById('imagePreviewThumb').src = '';
+    }
+
+    async function saveMachineLog() {
+      const list = ensureChannelMachines(activeChannelId);
+      const machine = list.find(m => m.id === activeMachineId);
+      const dateKey = document.getElementById('fDate').value || getTodayDateKey();
+      const machineCode = document.getElementById('fMachineCode').value.trim();
+      const errorText = document.getElementById('fError').value.trim();
+      const causeText = document.getElementById('fCause').value.trim();
+      const actionText = document.getElementById('fAction').value.trim();
+      const partText = document.getElementById('fPart').value.trim();
+
+      if (!errorText && !causeText && !actionText && !partText && !pendingImageDataUrl) {
+        return showToast('Nhập ít nhất 1 thông tin hoặc đính kèm ảnh');
+      }
+
+      const now = Date.now();
+      const newMsg = {
+        id: `msg_${now}_${Math.random().toString(36).slice(2, 6)}`,
+        channelId: activeChannelId,
+        machineId: machine?.id || '',
+        machineName: machine?.name || 'Máy',
+        author: settings.userName || 'Kỹ thuật viên',
+        dateKey,
+        machineCode,
+        error: errorText,
+        cause: causeText,
+        action: actionText,
+        part: partText,
+        image: pendingImageDataUrl || null,
+        createdAt: now
+      };
+
+      if (db) await dbPut('messages', newMsg);
+      messages.push(newMsg);
+
+      document.getElementById('fError').value = '';
+      document.getElementById('fCause').value = '';
+      document.getElementById('fAction').value = '';
+      document.getElementById('fPart').value = '';
+      clearPendingImage();
+
+      renderMessages();
+      renderChannels();
+      updateStats();
+      showToast(`Đã lưu log ${newMsg.machineName}`);
     }
 
     function renderMessages() {
       const container = document.getElementById('messagesContainer');
       const filtered = messages
-        .filter(m => m.channelId === activeChannelId && (!filterDateValue || m.dateKey === filterDateValue))
+        .filter(m =>
+          m.channelId === activeChannelId &&
+          (!filterDateValue || m.dateKey === filterDateValue) &&
+          (!activeMachineId || m.machineId === activeMachineId)
+        )
         .sort((a, b) => a.createdAt - b.createdAt);
 
       if (filtered.length === 0) {
@@ -1180,9 +1203,9 @@
         container.innerHTML = `
           <div class="empty-state">
             <div class="empty-hash">#</div>
-            <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">Chào mừng tới #${escapeHtml(ch?.name || activeChannelId)}</div>
-            <div style="font-size:13px;max-width:280px;line-height:1.45">
-              ${filterDateValue ? `Không có ghi chú nào trong ngày ${formatDateVN(filterDateValue)}.` : escapeHtml(ch?.desc || 'Bắt đầu ghi chú công việc và dữ liệu sẽ tự động lưu trên điện thoại.')}
+            <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">#${escapeHtml(ch?.name || activeChannelId)}</div>
+            <div style="font-size:13px;max-width:290px;line-height:1.45">
+              Bấm vào một <b>thẻ máy</b> ở thanh phía trên (ví dụ: Máy chiên, Máy hấp) để sổ khung nhập Ngày, Mã máy, Lỗi, Nguyên nhân, Xử lý, Vật tư.
             </div>
           </div>
         `;
@@ -1196,24 +1219,26 @@
           lastDateKey = msg.dateKey;
           html += `<div class="date-divider">${formatDateVN(msg.dateKey)}</div>`;
         }
-        const formattedText = escapeHtml(msg.text || '').replace(/\[([^\]]+)\]/g, (_, tag) => {
-          let cls = 'tag-pill';
-          if (tag.includes('theo dõi') || tag.includes('Lỗi')) cls += ' tag-warn';
-          if (tag.includes('Đã xử lý')) cls += ' tag-ok';
-          return `<span class="${cls}">${tag}</span>`;
-        });
         html += `
           <div class="msg-row">
-            <div class="avatar">${escapeHtml((msg.author || settings.userName || 'K').charAt(0).toUpperCase())}</div>
+            <div class="avatar">${escapeHtml((msg.author || 'K').charAt(0).toUpperCase())}</div>
             <div class="msg-body">
               <div class="msg-head">
                 <div>
                   <span class="msg-author">${escapeHtml(msg.author || settings.userName)}</span>
+                  <span class="machine-tag">${escapeHtml(msg.machineName || 'Máy')}</span>
                   <span class="msg-time">${formatTimeHHMM(msg.createdAt)}</span>
                 </div>
                 <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:13px" onclick="requestDeleteMessage('${msg.id}')" title="Xóa">🗑️</button>
               </div>
-              ${msg.text ? `<div class="msg-text">${formattedText}</div>` : ''}
+              <div class="log-fields">
+                <div><span class="log-key">Ngày:</span> ${escapeHtml(formatDateVN(msg.dateKey))}</div>
+                ${msg.machineCode ? `<div><span class="log-key">Mã máy:</span> ${escapeHtml(msg.machineCode)}</div>` : ''}
+                ${msg.error ? `<div><span class="log-key">Lỗi:</span> ${escapeHtml(msg.error)}</div>` : ''}
+                ${msg.cause ? `<div><span class="log-key">Nguyên nhân:</span> ${escapeHtml(msg.cause)}</div>` : ''}
+                ${msg.action ? `<div><span class="log-key">Xử lý:</span> ${escapeHtml(msg.action)}</div>` : ''}
+                ${msg.part ? `<div><span class="log-key">Vật tư thay thế:</span> ${escapeHtml(msg.part)}</div>` : ''}
+              </div>
               ${msg.image ? `<img class="msg-img" src="${msg.image}" alt="Ảnh" onclick="viewFullImage('${msg.image}')">` : ''}
             </div>
           </div>
@@ -1231,49 +1256,19 @@
       const statusEl = document.getElementById('statAiStatus');
       const badgeEl = document.getElementById('aiKeyBadge');
       if (hasKey) {
-        statusEl.textContent = 'Sẵn sàng';
-        statusEl.className = 'stat-val stat-green';
-        badgeEl.textContent = settings.model;
-        badgeEl.className = 'badge badge-ok';
+        statusEl.textContent = 'Sẵn sàng'; statusEl.className = 'stat-val stat-green';
+        badgeEl.textContent = settings.model; badgeEl.className = 'badge badge-ok';
       } else {
-        statusEl.textContent = 'Chưa gắn key';
-        statusEl.className = 'stat-val stat-yellow';
-        badgeEl.textContent = 'Chưa có key';
-        badgeEl.className = 'badge badge-warn';
+        statusEl.textContent = 'Chưa gắn key'; statusEl.className = 'stat-val stat-yellow';
+        badgeEl.textContent = 'Chưa có key'; badgeEl.className = 'badge badge-warn';
       }
     }
 
-    async function sendMessage() {
-      const input = document.getElementById('messageInput');
-      const text = input.value.trim();
-      if (!text && !pendingImageDataUrl) return;
-      const now = Date.now();
-      const newMsg = {
-        id: `msg_${now}_${Math.random().toString(36).slice(2, 6)}`,
-        channelId: activeChannelId,
-        author: settings.userName || 'Kỹ thuật viên',
-        text,
-        image: pendingImageDataUrl || null,
-        dateKey: getTodayDateKey(),
-        createdAt: now
-      };
-      if (db) await dbPut('messages', newMsg);
-      messages.push(newMsg);
-      input.value = '';
-      input.style.height = 'auto';
-      clearPendingImage();
-      renderMessages();
-      renderChannels();
-      updateStats();
-    }
-
     function requestDeleteMessage(id) {
-      showConfirm('Xóa ghi chú này?', 'Hành động này sẽ xóa vĩnh viễn ghi chú khỏi điện thoại.', async () => {
+      showConfirm('Xóa ghi chú này?', 'Ghi chú sẽ bị xóa vĩnh viễn khỏi điện thoại.', async () => {
         if (db) await dbDelete('messages', id);
         messages = messages.filter(m => m.id !== id);
-        renderMessages();
-        renderChannels();
-        updateStats();
+        renderMessages(); renderChannels(); updateStats();
         showToast('Đã xóa ghi chú');
       });
     }
@@ -1294,6 +1289,7 @@
       const newChannel = { id: slug, name: slug, desc: desc || `Kênh nhật ký #${slug}` };
       if (db) await dbPut('channels', newChannel);
       channels.push(newChannel);
+      ensureChannelMachines(slug);
       closeModal('newChannelModal');
       selectChannel(slug);
       showToast(`Đã tạo kênh #${slug}`);
@@ -1329,21 +1325,16 @@
     function buildRawReportText(dateKey, shiftLabel) {
       const dayLogs = messages.filter(m => m.dateKey === dateKey).sort((a, b) => a.createdAt - b.createdAt);
       if (dayLogs.length === 0) return `Chưa có ghi chú nào trong ngày ${formatDateVN(dateKey)}.`;
-      let md = `# BÁO CÁO NHẬT KÝ CA — ${formatDateVN(dateKey)}\n- **Ca làm việc:** ${shiftLabel}\n- **Người báo cáo:** ${settings.userName}\n- **Tổng số ghi nhận:** ${dayLogs.length} mục\n\n`;
-      const pendingItems = [];
+      let md = `# BÁO CÁO NHẬT KÝ CA — ${formatDateVN(dateKey)}\n- **Ca:** ${shiftLabel}\n- **Người báo cáo:** ${settings.userName}\n- **Tổng mục:** ${dayLogs.length}\n\n`;
       for (const ch of channels) {
         const chLogs = dayLogs.filter(m => m.channelId === ch.id);
         if (chLogs.length === 0) continue;
         md += `## #${ch.name}\n`;
         for (const m of chLogs) {
-          md += `- [${formatTimeHHMM(m.createdAt)}] ${m.text || '(Chỉ đính kèm ảnh)'}${m.image ? ' *(có ảnh)*' : ''}\n`;
-          if (ch.id === 'viec-ton-dong' || (m.text && m.text.toLowerCase().includes('cần theo dõi'))) {
-            pendingItems.push(`- [#${ch.name} - ${formatTimeHHMM(m.createdAt)}] ${m.text || '(Ảnh)'}`);
-          }
+          md += `- **${m.machineName || 'Máy'}** (${formatTimeHHMM(m.createdAt)}) | Mã: ${m.machineCode || '-'} | Lỗi: ${m.error || '-'} | Nguyên nhân: ${m.cause || '-'} | Xử lý: ${m.action || '-'} | Vật tư: ${m.part || '-'}${m.image ? ' *(có ảnh)*' : ''}\n`;
         }
         md += `\n`;
       }
-      if (pendingItems.length > 0) md += `## ⚠️ VIỆC TỒN ĐỌNG BÀN GIAO CA SAU\n${pendingItems.join('\n')}\n`;
       return md.trim();
     }
 
@@ -1369,9 +1360,7 @@
         throw new Error(errData?.error?.message || `Lỗi Gemini API (HTTP ${response.status})`);
       }
       const data = await response.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Gemini không trả về nội dung.');
-      return text;
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Không có phản hồi.';
     }
 
     async function generateGeminiReport() {
@@ -1380,17 +1369,15 @@
       const rawLog = buildRawReportText(dateKey, shiftLabel);
       const statusEl = document.getElementById('reportStatusText');
       if (!settings.apiKey.trim()) {
-        showToast('Chưa gắn Gemini API Key — hãy mở ⚙️ Cài đặt');
+        showToast('Chưa gắn Gemini API Key');
         document.getElementById('reportOutput').value = rawLog;
         statusEl.textContent = 'Chưa có key → dùng Offline';
         return;
       }
       statusEl.textContent = 'Đang gọi Gemini AI...';
       try {
-        const prompt = `Viết lại nhật ký ca dưới đây thành báo cáo bàn giao ca mạch lạc bằng tiếng Việt (Markdown). Không bịa thêm dữ kiện.\n\n${rawLog}`;
-        document.getElementById('reportOutput').value = await callGeminiApi(prompt);
+        document.getElementById('reportOutput').value = await callGeminiApi(`Tổng hợp nhật ký ca sau thành báo cáo bàn giao tiếng Việt (Markdown), không bịa thêm dữ kiện:\n\n${rawLog}`);
         statusEl.textContent = `Đã tổng hợp bằng ${settings.model}`;
-        showToast('Gemini đã viết xong báo cáo!');
       } catch (err) {
         statusEl.textContent = 'Lỗi gọi AI';
         showToast(err.message);
@@ -1402,7 +1389,7 @@
       const answerBox = document.getElementById('aiAnswerBox');
       if (!question) return;
       if (!settings.apiKey.trim()) {
-        answerBox.textContent = '⚠️ Bạn chưa nhập Gemini API Key. Mở ⚙️ Cài đặt để dán key.';
+        answerBox.textContent = '⚠️ Chưa nhập Gemini API Key trong ⚙️ Cài đặt.';
         answerBox.classList.remove('hidden');
         return;
       }
@@ -1419,24 +1406,21 @@
 
     function copyReportText() {
       const el = document.getElementById('reportOutput');
-      if (!el.value.trim()) return showToast('Chưa có nội dung để copy');
+      if (!el.value.trim()) return showToast('Chưa có nội dung');
       el.select();
       document.execCommand('copy');
-      showToast('Đã copy báo cáo! Dán ngay vào Zalo');
+      showToast('Đã copy báo cáo');
     }
 
     function downloadReportFile() {
       const content = document.getElementById('reportOutput').value;
-      if (!content.trim()) return showToast('Chưa có nội dung báo cáo');
+      if (!content.trim()) return showToast('Chưa có nội dung');
       const dateKey = document.getElementById('reportDate').value || getTodayDateKey();
       const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `ShiftLog-${dateKey}.md`;
-      a.click();
+      a.href = url; a.download = `ShiftLog-${dateKey}.md`; a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã tải file báo cáo .md');
     }
 
     function openSettingsModal() {
@@ -1455,20 +1439,18 @@
       localStorage.setItem('shiftlog_geminiModel', settings.model);
       updateStats();
       closeModal('settingsModal');
-      showToast('Đã lưu cài đặt trên máy');
+      showToast('Đã lưu cài đặt');
     }
 
     function openBackupModal() { openModal('backupModal'); }
 
     function exportBackupJson() {
-      const blob = new Blob([JSON.stringify({ app: 'ShiftLog Offline', exportedAt: new Date().toISOString(), channels, messages }, null, 2)], { type: 'application/json' });
+      const allMachines = Object.values(machinesByChannel).flat();
+      const blob = new Blob([JSON.stringify({ app: 'ShiftLog Offline v2', exportedAt: new Date().toISOString(), channels, machines: allMachines, messages }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `ShiftLog-Backup-${getTodayDateKey()}.json`;
-      a.click();
+      a.href = url; a.download = `ShiftLog-Backup-${getTodayDateKey()}.json`; a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã xuất file sao lưu .json');
     }
 
     function importBackupJson(event) {
@@ -1478,23 +1460,17 @@
       reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data.channels) || !Array.isArray(data.messages)) throw new Error('File không đúng định dạng.');
-          if (db) {
-            for (const ch of data.channels) await dbPut('channels', ch);
-            for (const m of data.messages) await dbPut('messages', m);
-            channels = await dbGetAll('channels');
-            messages = await dbGetAll('messages');
-          } else {
-            channels = data.channels;
-            messages = data.messages;
+          if (!Array.isArray(data.channels) || !Array.isArray(data.messages)) throw new Error('File không hợp lệ.');
+          for (const ch of data.channels) if (db) await dbPut('channels', ch);
+          if (Array.isArray(data.machines)) {
+            for (const m of data.machines) if (db) await dbPut('machines', m);
           }
-          renderChannels();
-          renderMessages();
-          updateStats();
+          for (const msg of data.messages) if (db) await dbPut('messages', msg);
+          await reloadFromDb();
           closeModal('backupModal');
-          showToast(`Đã khôi phục ${messages.length} ghi chú!`);
+          showToast('Đã khôi phục dữ liệu');
         } catch (err) {
-          showToast(`Lỗi khôi phục: ${err.message}`);
+          showToast(`Lỗi: ${err.message}`);
         }
       };
       reader.readAsText(file);
@@ -1502,43 +1478,61 @@
     }
 
     function confirmClearAllData() {
-      showConfirm('Xóa toàn bộ dữ liệu?', 'Tất cả kênh tùy chỉnh, ghi chú và ảnh sẽ bị xóa sạch.', async () => {
+      showConfirm('Xóa toàn bộ dữ liệu?', 'Xóa sạch kênh, thẻ máy và ghi chú trên thiết bị.', async () => {
         if (db) {
           await dbClear('messages');
+          await dbClear('machines');
           await dbClear('channels');
-          for (const ch of DEFAULT_CHANNELS) await dbPut('channels', ch);
-          channels = await dbGetAll('channels');
-        } else {
-          channels = [...DEFAULT_CHANNELS];
         }
+        channels = [...DEFAULT_CHANNELS];
+        machinesByChannel = {};
         messages = [];
-        activeChannelId = 'ca-ngay';
-        renderChannels();
-        renderMessages();
-        updateStats();
+        for (const ch of channels) {
+          if (db) await dbPut('channels', ch);
+          for (const m of ensureChannelMachines(ch.id)) {
+            if (db) await dbPut('machines', m);
+          }
+        }
+        activeChannelId = 'bao-tri';
+        closeMachineDrawer();
+        renderChannels(); renderMachinesBar(); renderMessages(); updateStats();
         closeModal('backupModal');
         showToast('Đã đặt lại dữ liệu sạch');
       });
     }
 
+    async function reloadFromDb() {
+      const storedChannels = await dbGetAll('channels');
+      channels = storedChannels.length ? storedChannels : [...DEFAULT_CHANNELS];
+      const storedMachines = await dbGetAll('machines');
+      machinesByChannel = {};
+      for (const m of storedMachines) {
+        if (!machinesByChannel[m.channelId]) machinesByChannel[m.channelId] = [];
+        machinesByChannel[m.channelId].push(m);
+      }
+      for (const ch of channels) ensureChannelMachines(ch.id);
+      messages = await dbGetAll('messages');
+    }
+
     async function initApp() {
-      renderQuickTags();
       try {
         db = await openDatabase();
         const storedChannels = await dbGetAll('channels');
         if (storedChannels.length === 0) {
           for (const ch of DEFAULT_CHANNELS) await dbPut('channels', ch);
-          channels = [...DEFAULT_CHANNELS];
-        } else {
-          channels = storedChannels;
+          for (const ch of DEFAULT_CHANNELS) {
+            for (const m of ensureChannelMachines(ch.id)) await dbPut('machines', m);
+          }
         }
-        messages = await dbGetAll('messages');
+        await reloadFromDb();
       } catch (err) {
-        showToast('Tạm chạy bộ nhớ phiên (IndexedDB bị chặn)');
-        channels = [...DEFAULT_CHANNELS];
+        for (const ch of channels) ensureChannelMachines(ch.id);
+        showToast('Tạm chạy bộ nhớ phiên');
       }
+      activeChannelId = channels.some(c => c.id === 'bao-tri') ? 'bao-tri' : (channels[0]?.id || 'bao-tri');
       document.getElementById('currentChannelTitle').textContent = activeChannelId;
       renderChannels();
+      renderMachinesBar();
       renderMessages();
       updateStats();
     }
