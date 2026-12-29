@@ -183,6 +183,7 @@
       background: linear-gradient(135deg, var(--accent) 0%, #0284c7 100%);
       border-color: transparent; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
     }
+    .quick-hint { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
     .filter-pill {
       font-size: 11px; color: var(--cyan); background: rgba(34, 211, 238, 0.1);
       border: 1px solid rgba(34, 211, 238, 0.28); padding: 4px 10px; border-radius: 99px;
@@ -242,6 +243,10 @@
       font-size: 11px; font-weight: 600; background: var(--accent-soft); color: #93c5fd;
       border: 1px solid rgba(59, 130, 246, 0.28);
     }
+    .note-tag {
+      background: rgba(34, 211, 238, 0.12); color: var(--cyan); border-color: rgba(34, 211, 238, 0.3);
+    }
+    .note-text { margin-top: 7px; font-size: 13.5px; line-height: 1.5; color: var(--text); white-space: pre-wrap; word-break: break-word; }
     .log-fields { margin-top: 7px; display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 13px; line-height: 1.45; }
     .log-key {
       display: inline-flex; align-items: center; gap: 4px;
@@ -253,6 +258,22 @@
       transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
     .msg-img:hover { transform: scale(1.012); border-color: var(--accent); }
+
+    /* Thanh ghi chú nhanh (kênh ghi-chu-nhanh) */
+    .quick-bar {
+      padding: 8px 10px calc(12px + var(--kb-offset) + env(safe-area-inset-bottom));
+      background: rgba(18, 23, 32, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong); flex-shrink: 0; z-index: 25;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .quick-row { display: flex; align-items: flex-end; gap: 8px; }
+    .quick-textarea {
+      flex: 1; min-height: 44px; max-height: 130px; resize: none;
+      background: var(--input); color: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 13.5px; outline: none;
+      touch-action: pan-y;
+    }
+    .quick-textarea:focus { border-color: var(--cyan); }
 
     /* Drawer Thông tin (hỗ trợ cuộn mượt khi bàn phím mở) */
     .bottom-bar {
@@ -443,11 +464,35 @@
           <span>📋</span>
           <span>Thông tin</span>
         </button>
+        <span id="quickModeHint" class="quick-hint hidden">📝 Ghi chú riêng (không vào báo cáo)</span>
         <span id="filterStatusPill" class="filter-pill hidden"></span>
       </div>
 
       <div id="messagesContainer"></div>
 
+      <!-- Ô NHẬP GHI CHÚ NHANH (CHỈ DÙNG CHO KÊNH GHI CHÚ NHANH) -->
+      <footer id="quickNoteBar" class="quick-bar hidden">
+        <div id="quickImagePreviewBar" class="preview-bar hidden">
+          <div class="preview-left">
+            <img id="quickImageThumb" class="preview-thumb" src="" alt="Preview">
+            <div>
+              <div style="font-size:12px;color:#fff;font-weight:600">Ảnh đã nén sẵn sàng</div>
+              <div id="quickImageSize" style="font-size:11px;color:var(--muted)">~0 KB</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:12px" onclick="clearPendingImage()">Bỏ ảnh</button>
+        </div>
+        <div class="quick-row">
+          <label class="btn btn-secondary" style="cursor:pointer;flex-shrink:0" title="Chụp hoặc chọn ảnh">
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
+            📷
+          </label>
+          <textarea id="quickNoteInput" class="quick-textarea" rows="1" placeholder="Nhập ghi chú nhanh (không xuất báo cáo)..."></textarea>
+          <button type="button" class="btn btn-primary" onclick="saveQuickNote()">Lưu</button>
+        </div>
+      </footer>
+
+      <!-- DRAWER THÔNG TIN (3 KÊNH BÁO CÁO) -->
       <footer id="infoFormDrawer" class="bottom-bar hidden">
         <div class="drawer-card">
           <div class="drawer-head">
@@ -679,6 +724,10 @@
       model: localStorage.getItem('shiftlog_geminiModel') || 'gemini-3.5-flash-lite'
     };
 
+    function isQuickNoteChannel(channelId = activeChannelId) {
+      return channelId === 'ghi-chu-nhanh';
+    }
+
     function syncViewportKeyboardOffset() {
       const shell = document.querySelector('.app-shell');
       if (!shell) return;
@@ -694,17 +743,19 @@
     }
 
     function setupDrawerKeyboardScroll() {
-      const drawer = document.getElementById('infoFormDrawer');
-      if (!drawer) return;
-      drawer.addEventListener('focusin', (e) => {
-        const target = e.target;
-        if (!(target instanceof HTMLElement)) return;
-        if (!target.matches('input, textarea, select')) return;
-        setTimeout(() => {
-          syncViewportKeyboardOffset();
-          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        }, 180);
-      });
+      const containers = [document.getElementById('infoFormDrawer'), document.getElementById('quickNoteBar')];
+      for (const el of containers) {
+        if (!el) continue;
+        el.addEventListener('focusin', (e) => {
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+          if (!target.matches('input, textarea, select')) return;
+          setTimeout(() => {
+            syncViewportKeyboardOffset();
+            target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }, 180);
+        });
+      }
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', syncViewportKeyboardOffset);
         window.visualViewport.addEventListener('scroll', syncViewportKeyboardOffset);
@@ -846,22 +897,34 @@
       }).join('');
     }
 
+    function syncChannelInputMode() {
+      const isQuick = isQuickNoteChannel(activeChannelId);
+      document.getElementById('infoCardChip').classList.toggle('hidden', isQuick);
+      document.getElementById('quickModeHint').classList.toggle('hidden', !isQuick);
+      document.getElementById('quickNoteBar').classList.toggle('hidden', !isQuick);
+      if (isQuick) closeInfoDrawer();
+      clearPendingImage();
+      syncViewportKeyboardOffset();
+    }
+
     function selectChannel(channelId) {
       activeChannelId = channelId;
       document.getElementById('currentChannelTitle').textContent = getChannelLabel(channelId);
-      closeInfoDrawer();
+      syncChannelInputMode();
       renderChannels();
       renderMessages();
       toggleSidebar(false);
     }
 
     function toggleInfoDrawer() {
+      if (isQuickNoteChannel()) return;
       const drawer = document.getElementById('infoFormDrawer');
       if (!drawer.classList.contains('hidden')) return closeInfoDrawer();
       openInfoDrawer();
     }
 
     function openInfoDrawer() {
+      if (isQuickNoteChannel()) return;
       document.getElementById('infoCardChip').classList.add('active');
       document.getElementById('drawerTitle').textContent = `Thông tin — ${getChannelLabel(activeChannelId)}`;
       document.getElementById('fDate').value = filterDateValue || getTodayDateKey();
@@ -903,9 +966,15 @@
           const compressed = canvas.toDataURL('image/jpeg', 0.65);
           pendingImageDataUrl = compressed;
           pendingImageSizeKb = Math.round((compressed.length * 3) / 4 / 1024);
-          document.getElementById('imagePreviewThumb').src = compressed;
-          document.getElementById('imagePreviewSize').textContent = `~${pendingImageSizeKb} KB (đã nén)`;
-          document.getElementById('imagePreviewBar').classList.remove('hidden');
+          if (isQuickNoteChannel()) {
+            document.getElementById('quickImageThumb').src = compressed;
+            document.getElementById('quickImageSize').textContent = `~${pendingImageSizeKb} KB (đã nén)`;
+            document.getElementById('quickImagePreviewBar').classList.remove('hidden');
+          } else {
+            document.getElementById('imagePreviewThumb').src = compressed;
+            document.getElementById('imagePreviewSize').textContent = `~${pendingImageSizeKb} KB (đã nén)`;
+            document.getElementById('imagePreviewBar').classList.remove('hidden');
+          }
         };
         img.src = e.target.result;
       };
@@ -918,6 +987,35 @@
       pendingImageSizeKb = 0;
       document.getElementById('imagePreviewBar').classList.add('hidden');
       document.getElementById('imagePreviewThumb').src = '';
+      document.getElementById('quickImagePreviewBar').classList.add('hidden');
+      document.getElementById('quickImageThumb').src = '';
+    }
+
+    async function saveQuickNote() {
+      const input = document.getElementById('quickNoteInput');
+      const noteText = input.value.trim();
+      if (!noteText && !pendingImageDataUrl) {
+        return showToast('Nhập ghi chú hoặc chọn ảnh');
+      }
+      const now = Date.now();
+      const newMsg = {
+        id: `msg_${now}_${Math.random().toString(36).slice(2, 6)}`,
+        channelId: 'ghi-chu-nhanh',
+        type: 'quick-note',
+        author: settings.userName || 'Thiện',
+        dateKey: filterDateValue || getTodayDateKey(),
+        noteText,
+        image: pendingImageDataUrl || null,
+        createdAt: now
+      };
+      if (db) await dbPut('messages', newMsg);
+      messages.push(newMsg);
+      lastSavedMessageId = newMsg.id;
+      input.value = '';
+      clearPendingImage();
+      renderMessages();
+      renderChannels();
+      showToast('Đã lưu ghi chú nhanh');
     }
 
     async function saveInfoLog() {
@@ -937,6 +1035,7 @@
       const newMsg = {
         id: `msg_${now}_${Math.random().toString(36).slice(2, 6)}`,
         channelId: activeChannelId,
+        type: 'info-log',
         author: settings.userName || 'Thiện',
         dateKey,
         machineName,
@@ -982,15 +1081,25 @@
         .sort((a, b) => a.createdAt - b.createdAt);
 
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-hash">📋</div>
-            <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">#${escapeHtml(getChannelLabel(activeChannelId))}</div>
-            <div style="font-size:13px;max-width:300px;line-height:1.5">
-              Bấm thẻ <b>📋 Thông tin</b> ở thanh phía trên để điền Ngày, Tên máy, Mã máy, Lỗi, Nguyên nhân, Cách xử lý, Vật tư thay thế.
+        container.innerHTML = isQuickNoteChannel()
+          ? `
+            <div class="empty-state">
+              <div class="empty-hash">📝</div>
+              <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">#Ghi chú nhanh</div>
+              <div style="font-size:13px;max-width:300px;line-height:1.5">
+                Dùng ô nhập ở dưới để ghi nhanh việc cá nhân hoặc nhắc nhở. Mục này <b>không đưa vào báo cáo</b>.
+              </div>
             </div>
-          </div>
-        `;
+          `
+          : `
+            <div class="empty-state">
+              <div class="empty-hash">📋</div>
+              <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px">#${escapeHtml(getChannelLabel(activeChannelId))}</div>
+              <div style="font-size:13px;max-width:300px;line-height:1.5">
+                Bấm thẻ <b>📋 Thông tin</b> ở thanh phía trên để điền Ngày, Tên máy, Mã máy, Lỗi, Nguyên nhân, Cách xử lý, Vật tư thay thế.
+              </div>
+            </div>
+          `;
         return;
       }
 
@@ -1002,13 +1111,16 @@
           html += `<div class="date-divider">📅 ${formatDateVN(msg.dateKey)}</div>`;
         }
         const flashClass = msg.id === lastSavedMessageId ? ' just-saved' : '';
-        const fieldsHtml = LOG_FIELD_META
-          .filter(f => f.alwaysShow || Boolean(msg[f.key]))
-          .map(f => {
-            const rawVal = f.format ? f.format(msg[f.key]) : msg[f.key];
-            return `<div><span class="log-key">${f.icon} ${f.label}:</span> ${escapeHtml(rawVal)}</div>`;
-          })
-          .join('');
+        const isQuick = msg.channelId === 'ghi-chu-nhanh' || msg.type === 'quick-note';
+        const contentHtml = isQuick
+          ? `<div class="note-text">${escapeHtml(msg.noteText || '')}</div>`
+          : `<div class="log-fields">${LOG_FIELD_META
+              .filter(f => f.alwaysShow || Boolean(msg[f.key]))
+              .map(f => {
+                const rawVal = f.format ? f.format(msg[f.key]) : msg[f.key];
+                return `<div><span class="log-key">${f.icon} ${f.label}:</span> ${escapeHtml(rawVal)}</div>`;
+              })
+              .join('')}</div>`;
 
         html += `
           <div class="msg-row${flashClass}">
@@ -1017,12 +1129,12 @@
               <div class="msg-head">
                 <div>
                   <span class="msg-author">${escapeHtml(msg.author || settings.userName)}</span>
-                  <span class="info-tag">📋 Thông tin</span>
+                  <span class="info-tag ${isQuick ? 'note-tag' : ''}">${isQuick ? '📝 Ghi chú nhanh' : '📋 Thông tin'}</span>
                   <span class="msg-time">${formatTimeHHMM(msg.createdAt)}</span>
                 </div>
                 <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:13px" onclick="requestDeleteMessage('${msg.id}')" title="Xóa">🗑️</button>
               </div>
-              <div class="log-fields">${fieldsHtml}</div>
+              ${contentHtml}
               ${msg.image ? `<img class="msg-img" src="${msg.image}" alt="Ảnh" onclick="viewFullImage('${msg.image}')">` : ''}
             </div>
           </div>
@@ -1115,6 +1227,7 @@
     }
 
     function isLogInShiftRange(msg, dateKey, shiftLabel) {
+      if (msg.channelId === 'ghi-chu-nhanh' || msg.type === 'quick-note') return false;
       if (shiftLabel.includes('18-06')) {
         const nextKey = getNextDateKey(dateKey);
         const created = msg.createdAt ? new Date(msg.createdAt) : null;
@@ -1358,6 +1471,7 @@ ${rawLog}`;
         showToast('Tạm chạy bộ nhớ phiên');
       }
       document.getElementById('currentChannelTitle').textContent = getChannelLabel(activeChannelId);
+      syncChannelInputMode();
       renderChannels();
       renderMessages();
       updateStats();
